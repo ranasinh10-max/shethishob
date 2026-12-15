@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mr">
+<html lang="mr" translate="no" class="notranslate">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -9,6 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="शेत हिशोब">
 <meta name="theme-color" content="#FBF9F4">
 <meta name="robots" content="noindex">
+<meta name="google" content="notranslate">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
@@ -79,8 +80,8 @@ h1{font-size:30px;margin:6px 0 2px;letter-spacing:-.3px}
 .rem{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--border)} .rem:first-of-type{border-top:0}
 nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;
  padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
-nav button{flex:1;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
-nav button span.p{width:58px;height:32px;border-radius:16px;display:grid;place-items:center}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:12.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+nav button span.p{width:52px;height:32px;border-radius:16px;display:grid;place-items:center}
 nav button.on{color:var(--gdark);font-weight:700} nav button.on span.p{background:var(--green);color:#fff}
 nav svg{width:24px;height:24px}
 .status svg{width:20px;height:20px;flex:none}
@@ -91,6 +92,44 @@ nav svg{width:24px;height:24px}
 .foldall{display:flex;justify-content:flex-end} .foldall button{border:0;background:none;color:var(--soil);font:inherit;font-weight:600;padding:8px}
 .spin{animation:sp 0.9s linear infinite} @keyframes sp{to{transform:rotate(360deg)}}
 .hide{display:none}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.maps figure{margin:0;text-align:center}
+.maps figcaption{font-weight:700;font-size:16px;margin-bottom:4px}
+.maps svg{width:100%;height:auto;display:block}
+.maps .tot{font-size:14px;color:var(--muted);margin-top:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px}
+.seg button{border:1px solid var(--border);background:#fff;border-radius:999px;padding:7px 14px;font:inherit;font-size:15px;color:var(--ink)}
+.seg button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.per{display:flex;align-items:center;justify-content:space-between;background:var(--gsoft);border-radius:14px;padding:6px}
+.per button{border:0;background:#fff;border-radius:10px;width:42px;height:38px;font-size:20px;color:var(--green)}
+.per b{font-size:17px;color:var(--gdark)}
+.donut{display:flex;flex-direction:column;gap:10px;align-items:stretch}
+.donut svg{width:62%;max-width:230px;align-self:center}
+.legend{flex:1;min-width:0}
+.lg{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:14.5px}
+.lg i{width:12px;height:12px;border-radius:4px;flex:none}
+.lg span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lg b{font-weight:700;white-space:nowrap}
+.hbar{margin:10px 0}
+.hbar .top{display:flex;justify-content:space-between;font-size:15px}
+.hbar .top b{font-weight:700}
+.hbar .track{height:10px}
+.gatcard{border-radius:20px;overflow:hidden;border:1px solid var(--border);background:#fff;margin:12px 0;box-shadow:0 3px 10px rgba(20,40,27,.06)}
+.gathead{display:flex;align-items:center;gap:14px;padding:14px 16px;color:#fff;background:linear-gradient(135deg,#2F6B2A,var(--fertile))}
+.gathead.poor{background:linear-gradient(135deg,#7A6A36,var(--poor))}
+.gathead .gt{flex:1} .gathead b{font-size:19px;display:block} .gathead small{color:#F1F7EE;font-size:14px}
+.ring{width:64px;height:64px;flex:none}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;padding:12px}
+.stat{background:var(--bg);border-radius:14px;padding:8px 10px}
+.stat span{display:block;font-size:13px;color:var(--muted)} .stat b{font-size:16px}
+.pair{display:flex;align-items:flex-end;gap:14px;height:150px;margin-top:10px}
+.pair .g{flex:1;display:flex;flex-direction:column;align-items:center;height:100%;justify-content:flex-end}
+.pair .bb{display:flex;gap:4px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+.pair .bb i{width:40%;border-radius:6px 6px 3px 3px;min-height:2px}
+.pair small{font-size:13px;color:var(--muted);margin-top:4px}
+.key{display:flex;gap:14px;font-size:14px;color:var(--muted);margin-top:6px} .key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+details.done summary{list-style:none;cursor:pointer;font-weight:700;font-size:17px;padding:4px 0}
+details.done summary::-webkit-details-marker{display:none}
 </style>
 </head>
 <body>
@@ -98,6 +137,8 @@ nav svg{width:24px;height:24px}
 <nav id="nav">
  <button data-t="home" class="on"><span class="p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>मुख्य</button>
  <button data-t="nondi"><span class="p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2zM18 17H6v-2h12zm0-4H6v-2h12zm0-4H6V7h12z"/></svg></span>नोंदी</button>
+ <button data-t="chart"><span class="p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M11 2v20c-5.07-.5-9-4.79-9-10s3.93-9.5 9-10m2.03 0v8.99H22c-.47-4.74-4.24-8.52-8.97-8.99m0 11.01V22c4.74-.47 8.5-4.25 8.97-8.99z"/></svg></span>खर्च चित्रात</button>
+ <button data-t="gat"><span class="p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m20.5 3-.16.03L15 5.1 9 3 3.36 4.9c-.21.07-.36.25-.36.48V20.5c0 .28.22.5.5.5l.16-.03L9 18.9l6 2.1 5.64-1.9c.21-.07.36-.25.36-.48V3.5c0-.28-.22-.5-.5-.5M15 19l-6-2.11V5l6 2.11z"/></svg></span>गट व हंगाम</button>
  <button data-t="khati"><span class="p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2zm-9-2h10V8H12zm4-2.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></span>खाती</button>
 </nav>
 <script>
@@ -119,8 +160,27 @@ const ICON = {
 };
 const svg = (k, fill='currentColor') => `<svg viewBox="0 0 24 24" fill="${fill}">${ICON[k]||''}</svg>`;
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const inr = v => '₹' + Math.round(v || 0).toLocaleString('en-IN');
-const lakh = v => v >= 100000 ? '₹' + (v / 100000).toFixed(v >= 1e6 ? 1 : 2).replace(/\.?0+$/, '') + ' लाख' : inr(v);
+// ---- numbers exactly like the app: ₹3,29,000 · ₹3.3 ला · ₹35.4 ह ----
+const num = v => (+v || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+const rs = v => '₹' + Math.round(+v || 0).toLocaleString('en-IN');
+const lakhShort = v => Math.abs(v) >= 100000 ? '₹' + num(Math.round(v / 10000) / 10) + ' ला' : Math.abs(v) >= 1000 ? '₹' + num(Math.round(v / 100) / 10) + ' ह' : rs(v);
+const lakhShortRs = v => v >= 100000 ? lakhShort(v) : rs(v);
+const MONTHS = ['जानेवारी','फेब्रुवारी','मार्च','एप्रिल','मे','जून','जुलै','ऑगस्ट','सप्टेंबर','ऑक्टोबर','नोव्हेंबर','डिसेंबर'];
+const MSHORT = ['जाने','फेब्रु','मार्च','एप्रि','मे','जून','जुलै','ऑग','सप्टें','ऑक्टो','नोव्हें','डिसें'];
+const CATS = {bhang:'भांगलण',lagan:'लागण / लागवड टाकणे',spray:'फवारणी मजुरी',water:'पाणी देणे',tractor:'ट्रॅक्टर / मशागत',fert:'खते (लागवड)',chem:'तणनाशक / औषधे',seed:'रोपे / बेणे',pipe:'पाईप / दुरुस्ती',fuel:'पेट्रोल / तेल',vehicle:'गाडी / टेम्पो भाडे',karbhari:'कारभारी / कामगार पगार',harvestcost:'तोडणी खर्च',food:'चहा / नाश्ता',other:'इतर'};
+const CAT_COLORS = {bhang:'#1B532F',lagan:'#65A30D',spray:'#2E86AB',water:'#0E7490',tractor:'#6E473B',fert:'#D97706',chem:'#7E22CE',seed:'#4D7C0F',pipe:'#475569',fuel:'#C2410C',vehicle:'#A16207',karbhari:'#92400E',harvestcost:'#1E3A8A',food:'#BE185D',other:'#78716C','':'#A8A29E'};
+const CROPS = {adsali:'ऊस · आडसाली',purva:'ऊस · पूर्वहंगामी',suru:'ऊस · सुरू',khodwa:'ऊस · खोडवा',nedwa:'ऊस · नेडवा',harbara:'हरभरा',gahu:'गहू',soybean:'सोयाबीन',bhuimug:'भुईमूग',rest:'विश्रांती / सोलरायझेशन',othercrop:'इतर पीक'};
+const CROP_COLORS = {adsali:'#2E7D32',purva:'#388E3C',suru:'#00897B',khodwa:'#9E7A16',nedwa:'#9A6A3D',harbara:'#D84315',gahu:'#B8860B',soybean:'#8BC34A',bhuimug:'#A1887F',rest:'#B0B8B2',othercrop:'#78909C'};
+const CROP_MONTHS = c => ({adsali:17,purva:14,suru:12,khodwa:12,nedwa:12,harbara:4,gahu:4,soybean:4,bhuimug:4,rest:6})[c] || 12;
+const cropShort = c => (CROPS[c] || c || '').replace(/^.*· /, '').split(' /')[0];
+const GAT = {g1:'गट १',g2:'गट २',g3:'गट ३',g4:'गट ४'};
+const GAT_LONG = {g1:'गट १ (बेट अ)',g2:'गट २ (बेट ब)',g3:'गट ३ (रोड-साइड)',g4:'गट ४ (फॅक्टरी-साइड)'};
+const ACRES = {g1:6.5,g2:6.5,g3:3,g4:3};
+const FARM = {adwa:'आडवा बांध',urun:'उरण शेत',common:'दोन्ही शेते / सामाईक'};
+const farmOfGat = g => (g === 'g1' || g === 'g2') ? 'adwa' : 'urun';
+const ld = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const dateText = s => { const d = ld(s); return d.getDate() + ' ' + MSHORT[d.getMonth()] + ' ' + d.getFullYear(); };
 
 function creds() {
   const h = new URLSearchParams(location.hash.slice(1));
@@ -128,15 +188,16 @@ function creds() {
   if (u && k) { try { localStorage.setItem(LS + '-c', JSON.stringify({ u, k })); } catch (e) {} return { u, k }; }
   try { return JSON.parse(localStorage.getItem(LS + '-c') || 'null'); } catch (e) { return null; }
 }
-let S = { tab: 'home', view: null, at: 0, open: null, loading: false, err: '' };
-try { const c = JSON.parse(localStorage.getItem(LS) || 'null'); if (c) { S.view = c.view; S.at = c.at; } } catch (e) {}
+let S = { tab: 'home', view: null, data: null, at: 0, open: null, loading: false, err: '', pm: 'month', anchor: new Date() };
+try { const c = JSON.parse(localStorage.getItem(LS) || 'null'); if (c) { S.view = c.view; S.data = c.data || null; S.at = c.at; } } catch (e) {}
 
 function whenText(ms) {
   if (!ms) return 'अजून नाही';
   const d = new Date(ms), now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1);
   const same = (a, b) => a.toDateString() === b.toDateString();
-  const t = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
-  return (same(d, now) ? 'आज ' : same(d, y) ? 'काल ' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' ') + t;
+  let h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+  const part = h < 12 ? 'सकाळी' : h < 17 ? 'दुपारी' : h < 20 ? 'संध्याकाळी' : 'रात्री'; h = h % 12 || 12;
+  return (same(d, now) ? 'आज' : same(d, y) ? 'काल' : d.getDate() + ' ' + MSHORT[d.getMonth()]) + ' ' + part + ' ' + h + ':' + m;
 }
 
 async function load() {
@@ -144,11 +205,11 @@ async function load() {
   if (!c) { S.err = 'nolink'; render(); return; }
   S.loading = true; render();
   try {
-    const r = await fetch(c.u + (c.u.includes('?') ? '&' : '?') + 'op=view&k=' + encodeURIComponent(c.k), { cache: 'no-store' });
+    const r = await fetch(c.u + (c.u.includes('?') ? '&' : '?') + 'op=latest&k=' + encodeURIComponent(c.k), { cache: 'no-store' });
     const o = await r.json();
     if (!o.ok) throw new Error(o.error === 'empty' ? 'आईच्या फोनवरून अजून माहिती आली नाही' : 'लिंक चुकीची आहे');
-    S.view = o.view; S.at = o.at; S.err = '';
-    try { localStorage.setItem(LS, JSON.stringify({ view: o.view, at: o.at })); } catch (e) {}
+    S.view = o.view; S.data = o.data || null; S.at = o.at; S.err = '';
+    try { localStorage.setItem(LS, JSON.stringify({ view: o.view, data: o.data, at: o.at })); } catch (e) {}
   } catch (e) { S.err = e.message && !/fetch|network|Load failed/i.test(e.message) ? e.message : 'इंटरनेट नाही — शेवटची माहिती दाखवत आहे'; }
   S.loading = false; render();
 }
@@ -158,22 +219,202 @@ function status() {
   <button onclick="load()" ${S.loading ? 'disabled' : ''}>${S.loading ? '…' : 'ताजे करा'}</button></div>`;
 }
 
+// ---------------- money helpers (same rules as the app) ----------------
+const expenses = () => ((S.data && S.data.entries) || []).filter(e => (e.kind || 'expense') === 'expense');
+function farmSplit(ex) {   // both-farm purchases count ½ to each farm; blank farm is "not written"
+  const o = { adwa: 0, urun: 0, none: 0 };
+  ex.forEach(e => { const a = +e.amount || 0; if (e.farm === 'adwa') o.adwa += a; else if (e.farm === 'urun') o.urun += a; else if (e.farm === 'common') { o.adwa += a / 2; o.urun += a / 2; } else o.none += a; });
+  return o;
+}
+function harvestValue(h) { const exp = (+h.tons || 0) * (+h.rate || 0) - (+h.deduction || 0); return (+h.received || 0) > 0 ? +h.received : exp; }
+function cycleMoney(g, from, to) {
+  const d = S.data || {}, farm = farmOfGat(g);
+  const farmAcres = Object.keys(ACRES).filter(x => farmOfGat(x) === farm).reduce((s, x) => s + ACRES[x], 0), share = ACRES[g] / farmAcres;
+  const ex = expenses().filter(e => e.date >= from && e.date <= to);
+  const direct = ex.filter(e => e.gat === g).reduce((s, e) => s + (+e.amount || 0), 0);
+  const shared = ex.filter(e => e.farm === farm && (!e.gat || e.gat === 'all')).reduce((s, e) => s + (+e.amount || 0), 0) * share
+    + ex.filter(e => e.farm === 'common').reduce((s, e) => s + (+e.amount || 0), 0) * 0.5 * share;
+  const hs = (d.harvests || []).filter(h => h.date >= from && h.date <= to);
+  const own = hs.filter(h => h.gat === g), sh = hs.filter(h => h.farm === farm && (!h.gat || h.gat === 'all'));
+  const income = own.reduce((s, h) => s + harvestValue(h), 0) + sh.reduce((s, h) => s + harvestValue(h), 0) * share;
+  return { spent: direct + shared, direct, income };
+}
+const currentCycle = g => ((S.data && S.data.cycles) || []).filter(c => c.gat === g && !c.end).sort((a, b) => a.start < b.start ? 1 : -1)[0];
+
+// ---------------- farm maps (same drawing as the app, §6) ----------------
+const xl = y => 0.24 - (y - 0.15) / 0.75 * 0.12, xr = y => 0.86 + (y - 0.15) / 0.75 * 0.06;
+function gatPts(g, W, H) {
+  const P = (x, y) => (x * W).toFixed(1) + ',' + (y * H).toFixed(1);
+  if (g === 'g2') return [P(.53,.03),P(.96,.03),P(.96,.74),P(.76,.74),P(.76,.89),P(.53,.89)].join(' ');
+  if (g === 'g4') return [P(xl(.2),.2),P(xr(.2),.2),P(xr(.52),.52),P(xl(.52),.52)].join(' ');
+  if (g === 'g3') return [P(xl(.61),.61),P(xr(.61),.61),P(xr(.89),.89),P(xl(.89),.89)].join(' ');
+  return '';
+}
+function farmSvg(farm, opt) {
+  opt = opt || {};
+  const W = 100, H = 190, id = farm + Math.random().toString(36).slice(2, 6);
+  const gats = farm === 'adwa' ? ['g1', 'g2'] : ['g3', 'g4'];
+  let o = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
+  <defs><pattern id="r${id}" width="${farm === 'adwa' ? 100 : 5}" height="${farm === 'adwa' ? 6 : 100}" patternUnits="userSpaceOnUse">
+   ${farm === 'adwa' ? '<line x1="0" y1="1" x2="100" y2="1" stroke="rgba(20,63,28,.2)" stroke-width="1.2"/>' : '<line x1="1" y1="0" x2="1" y2="100" stroke="rgba(20,63,28,.2)" stroke-width="1.2"/>'}</pattern></defs>
+  <rect width="${W}" height="${H}" rx="9" fill="#EFE6D2"/>
+  <rect y="${H * .92}" width="${W}" height="${H * .08}" fill="#78756E"/>
+  <line x1="2" y1="${H * .96}" x2="${W}" y2="${H * .96}" stroke="#fff" stroke-opacity=".8" stroke-width="1" stroke-dasharray="5 5"/>`;
+  if (farm === 'adwa') o += `<rect x="${W * .47}" width="${W * .06}" height="${H * .92}" fill="#D8C7A0"/>`;
+  else {
+    o += `<path d="M${W * .06} ${H * .92} Q${W * .07} ${H * .7} ${W * (xl(.56) - .02)} ${H * .56}" stroke="#D8C7A0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+    <polygon points="${xl(.52) * W},${.53 * H} ${xr(.52) * W},${.53 * H} ${xr(.6) * W},${.6 * H} ${xl(.6) * W},${.6 * H}" fill="#D8C7A0"/>
+    <g transform="translate(${W * .5 - 9},${H * .015}) scale(.75)" fill="#475569"><path d="M22 22H2V10l7-3v2l5-2v3h3l1-8h3l1 8z"/></g>
+    <text x="${W * .5}" y="${H * .015 + 26}" text-anchor="middle" font-size="7" font-weight="700" fill="#475569">कारखाना</text>`;
+  }
+  gats.forEach(g => {
+    const base = g === 'g3' ? '#B9A66B' : '#6B9E5B';
+    const shape = g === 'g1' ? `<rect x="${W * .04}" y="${H * .03}" width="${W * .43}" height="${H * .86}" rx="5"` : `<polygon points="${gatPts(g, W, H)}"`;
+    const heat = opt.heat ? opt.heat(g) : 0;
+    o += `${shape} fill="${base}"/>${shape} fill="url(#r${id})"/>`;
+    if (heat > 0) o += `${shape} fill="#C2410C" fill-opacity="${(0.45 * heat).toFixed(2)}"/>`;
+    o += `${shape} fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>`;
+    const cx = g === 'g1' ? W * .255 : g === 'g2' ? W * .645 : W * .55, cy = g === 'g1' || g === 'g2' ? H * .42 : g === 'g4' ? H * .36 : H * .75;
+    o += `<rect x="${cx - 14}" y="${cy - 6.5}" width="28" height="13" rx="6.5" fill="#fff"/><text x="${cx}" y="${cy + 3.2}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14281B">${GAT[g]}</text>`;
+    const sub = opt.sub && opt.sub(g);
+    if (sub) { const w = Math.min(W * .44, 6 + sub.length * 4.6); o += `<rect x="${cx - w / 2}" y="${cy + 9}" width="${w}" height="11" rx="5.5" fill="${opt.subColor ? opt.subColor(g) : '#14281B'}"/><text x="${cx}" y="${cy + 16.8}" text-anchor="middle" font-size="6.4" font-weight="700" fill="#fff">${esc(sub)}</text>`; }
+  });
+  const well = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r * 1.25}" fill="#9CA3AF"/><circle cx="${x}" cy="${y}" r="${r}" fill="#2E86AB"/><circle cx="${x - r * .3}" cy="${y - r * .3}" r="${r * .35}" fill="#fff" fill-opacity=".45"/>`;
+  const house = (x, y) => `<circle cx="${x}" cy="${y}" r="7.5" fill="#fff"/><g transform="translate(${x - 6},${y - 6}) scale(.5)" fill="#6E473B"><path d="M22 21V7L12 3 2 7v14h5v-9h10v9zm-11-2H9v2h2zm2-3h-2v2h2zm2 3h-2v2h2z"/></g>`;
+  if (farm === 'adwa') o += well(W * .87, H * .79, W * .06) + house(W * .86, H * .865);
+  else o += house(W * .34, H * .565) + well(W * .62, H * .565, W * .05);
+  (farm === 'adwa' ? [.08,.17,.27,.37,.6,.68] : [.15,.88]).forEach(t => { o += `<circle cx="${W * t}" cy="${H * .905}" r="${W * .028}" fill="#3F7A33"/><circle cx="${W * t - .7}" cy="${H * .9}" r="${W * .018}" fill="#5E9B4A"/>`; });
+  return o + '</svg>';
+}
+function farmsCard(title, opt, under) {
+  return `<div class="maps">${['adwa', 'urun'].map(f => `<figure><figcaption>${FARM[f]}</figcaption>${farmSvg(f, opt)}${under ? `<div class="tot">${under(f)}</div>` : ''}</figure>`).join('')}</div>`;
+}
+
+// ---------------- charts ----------------
+function donut(slices, center) {
+  const tot = slices.reduce((s, x) => s + x.v, 0) || 1; let a = -Math.PI / 2, o = '';
+  const R = 42, r = 27;
+  slices.forEach(x => {
+    const f = x.v / tot; if (f <= 0) return;
+    if (f > 0.9999) { o += `<circle cx="50" cy="50" r="${(R + r) / 2}" fill="none" stroke="${x.c}" stroke-width="${R - r}"/>`; return; }
+    const b = a + f * 2 * Math.PI, la = f > .5 ? 1 : 0, p = (rad, t) => (50 + rad * Math.cos(t)).toFixed(2) + ' ' + (50 + rad * Math.sin(t)).toFixed(2);
+    o += `<path d="M${p(R, a)} A${R} ${R} 0 ${la} 1 ${p(R, b)} L${p(r, b)} A${r} ${r} 0 ${la} 0 ${p(r, a)}Z" fill="${x.c}" stroke="#fff" stroke-width=".8"/>`; a = b;
+  });
+  return `<svg viewBox="0 0 100 100">${o}<text x="50" y="48" text-anchor="middle" font-size="7" fill="#5C6B61">${center[0]}</text><text x="50" y="59" text-anchor="middle" font-size="9.5" font-weight="800" fill="#14281B">${center[1]}</text></svg>`;
+}
+function legend(slices, total) {
+  const tot = total || slices.reduce((s, x) => s + x.v, 0) || 1;
+  return slices.map(x => `<div class="lg"><i style="background:${x.c}"></i><span>${esc(x.l)}</span><b>${lakhShortRs(x.v)}</b><small style="color:var(--muted);width:34px;text-align:right">${Math.round(100 * x.v / tot)}%</small></div>`).join('');
+}
+function bars(list, hiLast) {
+  const max = Math.max(1, ...list.map(x => x.v)), many = list.length > 7;
+  return `<div class="bars" ${many ? 'style="gap:4px"' : ''}>${list.map((x, i) => `<div class="bar ${hiLast && i === list.length - 1 ? 'now' : ''}"><em ${many ? 'style="font-size:10px;white-space:nowrap"' : ''}>${x.v > 0.5 && (!many || x.v === max) ? lakhShort(x.v) : ''}</em><i style="height:${Math.max(2, 100 * x.v / max)}%"></i><small>${esc(x.m)}</small></div>`).join('')}</div>`;
+}
+function hbar(label, v, max, color, right) {
+  return `<div class="hbar"><div class="top"><span>${label}</span><b>${right || rs(v)}</b></div><div class="track"><i style="width:${max > 0 ? Math.min(100, 100 * v / max) : 0}%;background:${color}"></i></div></div>`;
+}
+function monthsBack(n) { const out = [], t = new Date(); for (let i = n - 1; i >= 0; i--) { const d = new Date(t.getFullYear(), t.getMonth() - i, 1); out.push(d); } return out; }
+const mkey = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0');
+function spendByMonth(n) { const ex = expenses(); return monthsBack(n).map(d => ({ m: MSHORT[d.getMonth()], v: ex.filter(e => String(e.date).slice(0, 7) === mkey(d)).reduce((s, e) => s + (+e.amount || 0), 0) })); }
+function catSlices(ex) {
+  const by = {}; ex.forEach(e => { const k = CATS[e.cat] ? e.cat : (e.cat ? 'other' : ''); by[k] = (by[k] || 0) + (+e.amount || 0); });
+  return Object.keys(by).map(k => ({ k, l: k ? CATS[k] : 'प्रकार लिहिला नाही', v: by[k], c: CAT_COLORS[k] || '#A8A29E' })).filter(x => x.v > 0.5).sort((a, b) => b.v - a.v);
+}
+
+// ---------------- screens ----------------
 function home(v) {
-  const h = v.hero, max = Math.max(1, ...h.six.map(x => x.v));
-  const g = v.gats.map(x => `<div class="gat ${x.id === 'g3' ? 'poor' : ''}"><b>${esc(x.label.split(' ·')[0])}</b><small>${esc(x.farm)} · ${x.acres} एकर</small>
-     ${x.crop ? `<span class="crop">${esc(x.crop)}</span><small>${esc(x.start)} पासून · ${x.months} महिने</small>
-     <div class="track"><i style="width:${Math.min(100, Math.round(100 * x.months / Math.max(1, x.total)))}%"></i></div>` : '<small>पीक लिहिलेले नाही</small>'}</div>`).join('');
+  const h = v.hero;
+  const tiles = [['डिसें खर्च'.replace('डिसें', MSHORT[new Date().getMonth()]), h.spend], ['आपण देणे', h.due], ['येणे', h.pend]];
+  let out = `<h1>शेत हिशोब</h1><div class="sub">आईच्या फोनवरची माहिती · फक्त पाहण्यासाठी</div>${status()}
+  <div class="card hero"><div class="lbl">${esc(h.month)} चा खर्च</div><div class="big">${rs(h.spend)}</div>
+   <div class="tiles">${tiles.slice(1).map(t => `<div class="tile"><span>${t[0]}</span><b>${lakhShortRs(t[1])}</b></div>`).join('')}
+   ${h.adv > 0.5 ? `<div class="tile"><span>उचल बाकी</span><b>${lakhShortRs(h.adv)}</b></div>` : ''}${h.loan > 0.5 ? `<div class="tile"><span>कर्ज बाकी</span><b>${lakhShortRs(h.loan)}</b></div>` : ''}</div></div>`;
+  if (S.data) {
+    out += `<div class="card"><div class="title">आपली शेते</div><div class="sub" style="margin:-4px 0 8px">कोणत्या गटात काय आहे</div>
+      ${farmsCard('', { sub: g => { const c = currentCycle(g); return c ? cropShort(c.crop) : ''; }, subColor: g => CROP_COLORS[(currentCycle(g) || {}).crop] || '#5C6B61' })}</div>`;
+    const ex = expenses(), six = spendByMonth(6);
+    out += `<div class="card"><div class="title">मागच्या ६ महिन्यांचा खर्च</div>${bars(six, true)}
+      <div class="sub" style="margin-top:8px">मागचा महिना (${esc(h.lastMonth)}): ${rs(h.lastSpend)}</div></div>`;
+    const top = catSlices(ex.filter(e => String(e.date).slice(0, 7) >= mkey(monthsBack(6)[0]))).slice(0, 4), tmax = top.length ? top[0].v : 1;
+    if (top.length) out += `<div class="card"><div class="title">सगळ्यात जास्त खर्च (६ महिने)</div>${top.map(x => hbar(esc(x.l), x.v, tmax, x.c)).join('')}</div>`;
+    const fs = farmSplit(ex.filter(e => String(e.date).slice(0, 7) >= mkey(monthsBack(6)[0]))), fmax = Math.max(fs.adwa, fs.urun, fs.none, 1);
+    out += `<div class="card"><div class="title">शेतानुसार खर्च (६ महिने)</div>${hbar('आडवा बांध', fs.adwa, fmax, '#1B532F')}${hbar('उरण शेत', fs.urun, fmax, '#D97706')}
+      ${fs.none > 0.5 ? hbar('शेत लिहिले नाही', fs.none, fmax, '#A8A29E') : ''}<div class="sub" style="font-size:13.5px">दोन्ही शेतांसाठी आणलेला माल अर्धा-अर्धा धरला आहे.</div></div>`;
+  }
   const rem = (v.reminders || []).map(r => `<div class="rem"><div class="ic" style="background:var(--amberbg);color:var(--amber)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m22 5.7-4.6-3.9-1.3 1.5 4.6 3.9zM7.9 3.4 6.6 1.9 2 5.7l1.3 1.5zM12.5 8H11v6l4.7 2.9.8-1.2-4-2.4zM12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14"/></svg></div>
      <div class="rt"><b>${esc(r.t)}</b><div class="s">${esc(r.when)}${r.farm ? ' · ' + esc(r.farm) : ''}</div></div></div>`).join('');
-  return `<h1>शेत हिशोब</h1><div class="sub">आईच्या फोनवरची माहिती · फक्त पाहण्यासाठी</div>${status()}
-  <div class="card hero"><div class="lbl">${esc(h.month)} चा खर्च</div><div class="big">${inr(h.spend)}</div>
-   <div class="tiles"><div class="tile"><span>आपण देणे</span><b>${lakh(h.due)}</b></div><div class="tile"><span>कारखान्याकडून येणे</span><b>${lakh(h.pend)}</b></div>
-   ${h.adv > 0.5 ? `<div class="tile"><span>उचल बाकी</span><b>${lakh(h.adv)}</b></div>` : ''}${h.loan > 0.5 ? `<div class="tile"><span>कर्ज बाकी</span><b>${lakh(h.loan)}</b></div>` : ''}</div></div>
-  <div class="card"><div class="title">मागच्या ६ महिन्यांचा खर्च</div>
-   <div class="bars">${h.six.map((x, i) => `<div class="bar ${i === 5 ? 'now' : ''}"><em>${x.v >= 1000 ? Math.round(x.v / 1000) + 'k' : ''}</em><i style="height:${Math.max(2, 100 * x.v / max)}%"></i><small>${esc(x.m)}</small></div>`).join('')}</div>
-   <div class="sub" style="margin-top:8px">मागचा महिना (${esc(h.lastMonth)}): ${inr(h.lastSpend)}</div></div>
-  <div class="card"><div class="title">गट व पीक</div><div class="gats">${g}</div></div>
-  ${rem ? `<div class="card"><div class="title">पुढची कामे</div>${rem}</div>` : ''}`;
+  if (rem) out += `<div class="card"><div class="title">पुढची कामे</div>${rem}</div>`;
+  return out;
+}
+
+function periodRange() {
+  const a = S.anchor, y = a.getFullYear(), m = a.getMonth();
+  if (S.pm === 'month') return { f: iso(new Date(y, m, 1)), t: iso(new Date(y, m + 1, 0)), l: MONTHS[m] + ' ' + y };
+  if (S.pm === 'season') { const sy = m >= 5 ? y : y - 1; return { f: sy + '-06-01', t: (sy + 1) + '-05-31', l: 'हंगाम ' + sy + '-' + String((sy + 1) % 100).padStart(2, '0') }; }
+  if (S.pm === 'year') return { f: y + '-01-01', t: y + '-12-31', l: 'वर्ष ' + y };
+  return { f: '0000', t: '9999', l: 'सुरुवातीपासून सर्व' };
+}
+function shiftPeriod(n) { const a = S.anchor; S.anchor = S.pm === 'month' ? new Date(a.getFullYear(), a.getMonth() + n, 1) : new Date(a.getFullYear() + n, a.getMonth(), 1); render(); }
+function setPm(p) { S.pm = p; S.anchor = new Date(); render(); }
+
+function chart() {
+  if (!S.data) return `<h1>खर्च चित्रात</h1>${status()}<div class="empty">माहिती आणत आहे…</div>`;
+  const r = periodRange(), ex = expenses().filter(e => e.date >= r.f && e.date <= r.t);
+  const tot = ex.reduce((s, e) => s + (+e.amount || 0), 0), sl = catSlices(ex), fs = farmSplit(ex);
+  const gatAmt = g => ex.filter(e => e.gat === g).reduce((s, e) => s + (+e.amount || 0), 0), gmax = Math.max(1, ...['g1','g2','g3','g4'].map(gatAmt));
+  let out = `<h1>खर्च चित्रात</h1><div class="sub">पैसे कुठे गेले — एका नजरेत</div>${status()}
+   <div class="seg">${[['month','महिना'],['season','हंगाम (जून–मे)'],['year','वर्ष'],['all','सर्व']].map(([k, l]) => `<button class="${S.pm === k ? 'on' : ''}" onclick="setPm('${k}')">${l}</button>`).join('')}</div>
+   ${S.pm !== 'all' ? `<div class="per"><button onclick="shiftPeriod(-1)">‹</button><b>${r.l}</b><button onclick="shiftPeriod(1)">›</button></div>` : ''}
+   <div class="card hero"><div class="lbl">${r.l} · एकूण खर्च</div><div class="big">${rs(tot)}</div><div class="lbl">${ex.length} नोंदी</div></div>`;
+  if (!ex.length) return out + '<div class="empty">या काळात खर्चाची नोंद नाही</div>';
+  out += `<div class="card"><div class="title">कामानुसार खर्च</div><div class="donut">${donut(sl, ['एकूण', lakhShort(tot)])}<div class="legend">${legend(sl, tot)}</div></div></div>`;
+  out += `<div class="card"><div class="title">शेत व गटानुसार</div><div class="sub" style="margin:-4px 0 8px">लाल जितका गडद, तितका जास्त खर्च त्या गटावर</div>
+    ${farmsCard('', { heat: g => gatAmt(g) / gmax, sub: g => gatAmt(g) > 0.5 ? lakhShort(gatAmt(g)) : '', subColor: () => '#9A3412' }, f => 'एकूण <b style="color:var(--ink)">' + lakhShortRs(fs[f]) + '</b>')}
+    ${fs.none > 0.5 ? `<div class="sub" style="margin-top:8px">शेत लिहिले नाही: ${rs(fs.none)}</div>` : ''}<div class="sub" style="font-size:13.5px">दोन्ही शेतांसाठी आणलेला माल अर्धा-अर्धा धरला आहे.</div></div>`;
+  if (S.pm !== 'month') {
+    const ms = {}; ex.forEach(e => { const k = String(e.date).slice(0, 7); ms[k] = (ms[k] || 0) + (+e.amount || 0); });
+    const keys = Object.keys(ms).sort().slice(-12);
+    out += `<div class="card"><div class="title">महिन्यानुसार</div>${bars(keys.map(k => ({ m: MSHORT[+k.slice(5) - 1], v: ms[k] })), false)}</div>`;
+  }
+  const who = {}; ex.forEach(e => { if (e.person) who[e.person] = (who[e.person] || 0) + (+e.amount || 0); });
+  const ppl = ((S.data.people) || []), name = id => (ppl.find(p => p.id === id) || {}).name || id;
+  const top = Object.keys(who).map(k => ({ l: name(k), v: who[k] })).sort((a, b) => b.v - a.v).slice(0, 6), pmax = top.length ? top[0].v : 1;
+  if (top.length) out += `<div class="card"><div class="title">कोणाला किती दिले</div>${top.map((x, i) => hbar(esc(x.l), x.v, pmax, ['#1B532F','#D97706','#6E473B','#C2410C','#2E86AB','#65A30D'][i])).join('')}</div>`;
+  return out;
+}
+
+function ring(f, color) {
+  const C = 2 * Math.PI * 26, v = Math.max(0, Math.min(1, f));
+  return `<svg class="ring" viewBox="0 0 64 64"><circle cx="32" cy="32" r="26" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="7"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C * v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/>
+  <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${Math.round(v * 100)}%</text></svg>`;
+}
+function gat() {
+  if (!S.data) return `<h1>गट व हंगाम</h1>${status()}<div class="empty">माहिती आणत आहे…</div>`;
+  const today = iso(new Date()), gs = ['g1', 'g2', 'g3', 'g4'];
+  const money = {}; gs.forEach(g => { const c = currentCycle(g); money[g] = c ? cycleMoney(g, c.start, today) : { spent: 0, income: 0 }; });
+  const max = Math.max(1, ...gs.map(g => Math.max(money[g].spent, money[g].income)));
+  let out = `<h1>गट व हंगाम</h1><div class="sub">प्रत्येक गटात काय, कधीपासून, किती खर्च</div>${status()}
+   <div class="card">${farmsCard('', { sub: g => { const c = currentCycle(g); return c ? cropShort(c.crop) : ''; }, subColor: g => CROP_COLORS[(currentCycle(g) || {}).crop] || '#5C6B61' })}</div>
+   <div class="card"><div class="title">या हंगामात: खर्च विरुद्ध उत्पन्न</div>
+    <div class="pair">${gs.map(g => `<div class="g"><div class="bb"><i style="height:${100 * money[g].spent / max}%;background:#C2410C"></i><i style="height:${100 * money[g].income / max}%;background:#15803D"></i></div><small>${GAT[g]}</small></div>`).join('')}</div>
+    <div class="key"><span><i style="background:#C2410C"></i>खर्च</span><span><i style="background:#15803D"></i>उत्पन्न</span></div></div>`;
+  gs.forEach(g => {
+    const c = currentCycle(g), m = money[g];
+    let months = 0, total = 12;
+    if (c) { const s = ld(c.start), t = new Date(); months = Math.max(0, (t.getFullYear() - s.getFullYear()) * 12 + t.getMonth() - s.getMonth()); total = CROP_MONTHS(c.crop); }
+    const due = c ? (() => { const d = ld(c.start); d.setMonth(d.getMonth() + total); return MONTHS[d.getMonth()] + ' ' + d.getFullYear(); })() : '';
+    const net = m.income - m.spent;
+    const hist = ((S.data.cycles) || []).filter(x => x.gat === g && x.end).sort((a, b) => a.start < b.start ? 1 : -1);
+    out += `<div class="gatcard"><div class="gathead ${g === 'g3' ? 'poor' : ''}">${ring(c ? months / total : 0)}
+      <div class="gt"><b>${GAT_LONG[g]}</b><small>${FARM[farmOfGat(g)]} · ${ACRES[g]} एकर</small>
+      ${c ? `<div><span class="crop" style="display:inline-block;background:#fff;color:${CROP_COLORS[c.crop] || '#14281B'};border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px;margin-top:6px">${esc(CROPS[c.crop] || c.crop)}</span></div>` : '<small>पीक लिहिलेले नाही</small>'}</div></div>
+      ${c ? `<div style="padding:10px 16px 0" class="sub">${dateText(c.start)} पासून · ${months} महिने · ${months >= total ? 'तोडणीची वेळ झाली' : 'तोडणी: ' + due + ' च्या आसपास'}</div>` : ''}
+      <div class="stats"><div class="stat"><span>खर्च</span><b style="color:var(--warn)">${lakhShortRs(m.spent)}</b></div><div class="stat"><span>उत्पन्न</span><b style="color:var(--income)">${lakhShortRs(m.income)}</b></div>
+      <div class="stat"><span>${net >= 0 ? 'नफा' : 'तोटा'}</span><b style="color:${net >= 0 ? 'var(--income)' : 'var(--warn)'}">${lakhShortRs(Math.abs(net))}</b></div></div>
+      ${hist.length ? `<div style="padding:0 16px 12px" class="sub">आधी: ${hist.slice(0, 3).map(x => esc(cropShort(x.crop)) + ' (' + dateText(x.start).replace(/^\d+ /, '') + ' – ' + dateText(x.end).replace(/^\d+ /, '') + ')').join(' · ')}</div>` : ''}</div>`;
+  });
+  return out;
 }
 
 function row(r) {
@@ -186,29 +427,54 @@ function nondi(v) {
   const ms = v.months || [];
   const open = S.open || new Set(ms.length ? [ms[0].key] : []);
   const all = ms.length && ms.every(m => open.has(m.key));
+  const maxS = Math.max(1, ...ms.map(m => m.spend));
   return `<h1>सर्व नोंदी</h1><div class="sub">${(v.counts||{}).entries || 0} पैशांच्या नोंदी · महिन्यावर दाबून उघडा / बंद करा</div>${status()}
    ${ms.length > 1 ? `<div class="foldall"><button onclick="foldAll(${all ? 0 : 1})">${all ? 'सगळे बंद करा' : 'सगळे उघडा'}</button></div>` : ''}
-   ${ms.map(m => `<div class="month ${open.has(m.key) ? 'open' : ''}" onclick="toggle('${m.key}')">
+   ${ms.map(m => `<div class="month ${open.has(m.key) ? 'open' : ''}" onclick="toggle('${m.key}')" style="flex-wrap:wrap">
       <div class="leaf"><b>${m.year}</b><span>${esc(m.short)}</span></div>
       <div class="mt"><div>${esc(m.label)}</div><small>${m.n} नोंदी</small></div>
-      <div class="ms">${m.spend > 0.5 ? inr(m.spend) : ''}<div><span class="chev">${svg('chev', '#fff')}</span></div></div></div>
+      <div class="ms">${m.spend > 0.5 ? rs(m.spend) : ''}<div><span class="chev">${svg('chev', '#fff')}</span></div></div>
+      ${m.spend > 0.5 ? `<div style="flex-basis:100%;height:6px;border-radius:6px;background:rgba(255,255,255,.2);overflow:hidden"><i style="display:block;height:100%;width:${100 * m.spend / maxS}%;background:#D97706"></i></div>` : ''}</div>
       ${open.has(m.key) ? m.items.map(row).join('') : ''}`).join('') || '<div class="empty">अजून नोंदी नाहीत</div>'}`;
 }
 function toggle(k) { const ms = S.view.months; const o = new Set(S.open || (ms.length ? [ms[0].key] : [])); o.has(k) ? o.delete(k) : o.add(k); S.open = o; render(); }
 function foldAll(on) { S.open = new Set(on ? S.view.months.map(m => m.key) : []); render(); }
 
+function kindOf(p) {
+  if (p.type) return p.type; const t = ((p.name || '') + ' ' + (p.role || '')).toLowerCase();
+  if (['बँक','bank','सोसायटी','पतसंस्था','dcc','कर्ज'].some(x => t.includes(x))) return 'bank';
+  if (['कारखाना','साखर','factory','राजारामबापू','कृष्णा','दालमिया'].some(x => t.includes(x))) return 'factory';
+  if (['दुकान','कृषी','सेवा केंद्र','ॲग्रो','agro','ट्रेडर्स','फार्मो','ऊर्जा','हॉटेल','औषधे'].some(x => t.includes(x))) return 'shop';
+  if (['गट','बायका','टोळी'].some(x => t.includes(x))) return 'group';
+  return 'person';
+}
+const KIND_L = { person: 'व्यक्ती', shop: 'दुकान', bank: 'बँक', factory: 'कारखाना', group: 'गट / टोळी' };
+const accIcon = k => k === 'bank' ? 'info' : k === 'factory' ? 'harvest' : k === 'shop' ? 'shop' : 'person';
 function khati(v) {
-  const acc = (v.accounts || []).map(a => `<div class="acc"><div class="ic" style="background:var(--soilsoft);color:var(--soil)">${svg(a.kid === 'bank' ? 'info' : a.kid === 'factory' ? 'harvest' : a.kid === 'shop' ? 'shop' : 'person')}</div>
+  const acc = (v.accounts || []).map(a => `<div class="acc"><div class="ic" style="background:var(--soilsoft);color:var(--soil)">${svg(accIcon(a.kid))}</div>
      <div class="rt"><b>${esc(a.name)}</b><div class="s">${esc(a.kind)}</div></div>
-     <div class="ra">${a.lines.map(l => `<div class="amt-${l.c}">${inr(l.a)}<div class="s" style="font-weight:500;color:var(--muted);font-size:13px">${esc(l.l)}</div></div>`).join('')}</div></div>`).join('');
-  const fac = (v.factories || []).map(f => `<div class="acc" style="display:block"><div style="display:flex;gap:12px;align-items:center">
+     <div class="ra">${a.lines.map(l => `<div class="amt-${l.c}">${rs(l.a)}<div class="s" style="font-weight:500;color:var(--muted);font-size:13px">${esc(l.l)}</div></div>`).join('')}</div></div>`).join('');
+  const live = new Set((v.accounts || []).map(a => a.name));
+  const done = ((S.data && S.data.people) || []).filter(p => !live.has(p.name)).sort((a, b) => a.name.localeCompare(b.name));
+  const used = {}; ((S.data && S.data.entries) || []).forEach(e => { if (e.person) { used[e.person] = (used[e.person] || 0) + 1; } });
+  const doneHtml = done.map(p => `<div class="acc"><div class="ic" style="background:var(--gsoft);color:var(--gdark)">${svg(accIcon(kindOf(p)))}</div>
+     <div class="rt"><b>${esc(p.name)}</b><div class="s">${KIND_L[kindOf(p)]}${used[p.id] ? ' · ' + used[p.id] + ' नोंदी' : ''}</div></div><div class="ra" style="color:var(--income);font-size:14px">हिशोब पूर्ण ✓</div></div>`).join('');
+  const F = v.factories || [], fexp = F.reduce((s, f) => s + f.expected, 0), frec = F.reduce((s, f) => s + f.received, 0), fpend = F.reduce((s, f) => s + f.pending, 0);
+  const fac = F.map(f => `<div class="acc" style="display:block"><div style="display:flex;gap:12px;align-items:center">
      <div class="ic" style="background:#E6EAEF;color:var(--factory)">${svg('harvest')}</div><div class="rt"><b>${esc(f.name)}</b>
-     <div class="s">${f.trips} खेपा · ${(+f.tons).toFixed(2).replace(/\.?0+$/, '')} टन</div></div>
-     <div class="ra"><span style="color:var(--gdark)">${lakh(f.expected)}</span>${f.pending > 0.5 ? `<div class="amt-due" style="font-size:14px">येणे ${lakh(f.pending)}</div>` : '<div class="s" style="color:var(--income)">पूर्ण मिळाले ✓</div>'}</div></div>
+     <div class="s">${f.trips} खेपा · ${num(f.tons)} टन</div></div>
+     <div class="ra"><span style="color:var(--gdark)">${lakhShortRs(f.expected)}</span>${f.pending > 0.5 ? `<div class="amt-due" style="font-size:14px">येणे ${lakhShortRs(f.pending)}</div>` : '<div class="s" style="color:var(--income)">पूर्ण मिळाले ✓</div>'}</div></div>
      <div class="track"><i style="width:${f.expected > 0 ? Math.min(100, Math.round(100 * f.received / f.expected)) : 0}%"></i></div></div>`).join('');
+  const h = v.hero;
   return `<h1>खाती</h1><div class="sub">कोणाचे किती — एका नजरेत</div>${status()}
-   <div class="card"><div class="title">चालू खाती</div>${acc || '<div class="sub">सगळे हिशोब पूर्ण ✓</div>'}</div>
-   ${fac ? `<div class="card"><div class="title">ऊस तोडणी — कारखाने</div>${fac}</div>` : ''}`;
+   <div class="card hero"><div class="lbl">आजची हिशोब स्थिती</div><div class="tiles" style="margin-top:8px"><div class="tile"><span>आपण देणे</span><b>${lakhShortRs(h.due)}</b></div>
+    <div class="tile"><span>येणे (कारखाना)</span><b>${lakhShortRs(h.pend)}</b></div>${h.adv > 0.5 ? `<div class="tile"><span>उचल बाकी</span><b>${lakhShortRs(h.adv)}</b></div>` : ''}${h.loan > 0.5 ? `<div class="tile"><span>कर्ज बाकी</span><b>${lakhShortRs(h.loan)}</b></div>` : ''}</div></div>
+   <div class="card"><div class="title">चालू खाती (${(v.accounts || []).length})</div>${acc || '<div class="sub">सगळे हिशोब पूर्ण ✓</div>'}</div>
+   ${F.length ? `<div class="card"><div class="title">ऊस तोडणी — कारखाने</div>
+     <div class="donut" style="margin-bottom:8px">${donut([{ v: frec, c: '#15803D' }, { v: fpend, c: '#C2410C' }], ['मिळाले', Math.round(100 * frec / (fexp || 1)) + '%'])}
+      <div class="legend"><div class="lg"><i style="background:#15803D"></i><span>मिळाले</span><b>${lakhShortRs(frec)}</b></div><div class="lg"><i style="background:#C2410C"></i><span>येणे</span><b>${lakhShortRs(fpend)}</b></div>
+      <div class="lg"><i style="background:#14281B"></i><span>एकूण</span><b>${lakhShortRs(fexp)}</b></div></div></div>${fac}</div>` : ''}
+   ${done.length ? `<div class="card"><details class="done"><summary>हिशोब पूर्ण झालेली खाती (${done.length}) ›</summary>${doneHtml}</details></div>` : ''}`;
 }
 
 function render() {
@@ -218,7 +484,7 @@ function render() {
     return;
   }
   if (!S.view) { app.innerHTML = `<h1>शेत हिशोब</h1>${status()}<div class="empty">माहिती आणत आहे…</div>`; return; }
-  app.innerHTML = S.tab === 'nondi' ? nondi(S.view) : S.tab === 'khati' ? khati(S.view) : home(S.view);
+  app.innerHTML = S.tab === 'nondi' ? nondi(S.view) : S.tab === 'khati' ? khati(S.view) : S.tab === 'chart' ? chart() : S.tab === 'gat' ? gat() : home(S.view);
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === S.tab));
 }
 document.querySelectorAll('nav button').forEach(b => b.onclick = () => { S.tab = b.dataset.t; render(); scrollTo(0, 0); });
