@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="शेत हिशोब">
+<meta name="theme-color" content="#FBF9F4">
+<meta name="robots" content="noindex">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<title>शेत हिशोब</title>
+<style>
+:root{--bg:#FBF9F4;--surface:#fff;--border:#E5E2D9;--green:#1B532F;--green2:#24663B;--gsoft:#E8F3EC;--gdark:#166534;--soil:#6E473B;--soilsoft:#F5EDE9;
+--amber:#B45309;--amberhi:#D97706;--amberbg:#FEF3C7;--amberink:#78350F;--ink:#14281B;--muted:#5C6B61;--income:#15803D;--warn:#C2410C;--expsoft:#FFF1EB;
+--info:#1D5F7E;--infosoft:#E3F1F7;--neutral:#F1EEE6;--factory:#475569;--fertile:#6B9E5B;--poor:#B9A66B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,"Noto Sans Devanagari","Mukta",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 96px);max-width:640px;margin:0 auto}
+h1{font-size:30px;margin:6px 0 2px;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:15px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 3px 10px rgba(20,40,27,.06)}
+.hero{background:linear-gradient(135deg,#1B532F,#2A6B40 60%,#3B7D4F);color:#fff;border:0;padding:18px}
+.hero .lbl{color:#D7EBDD;font-size:15px}
+.hero .big{font-size:34px;font-weight:800;margin:2px 0 12px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:10px 12px}
+.tile b{display:block;font-size:21px}
+.tile span{font-size:14px;color:#E8F3EC}
+.bars{display:flex;align-items:flex-end;gap:8px;height:120px;margin-top:10px}
+.bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--soil);min-height:3px;transition:height .6s ease}
+.bar.now i{background:var(--warn)}
+.bar small{font-size:13px;color:var(--muted);margin-top:4px}
+.bar em{font-style:normal;font-size:12px;color:var(--muted)}
+.title{font-size:19px;font-weight:700;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.month{display:flex;align-items:center;gap:12px;padding:14px;border-radius:20px;margin:16px 0 8px;color:#fff;
+ background:linear-gradient(90deg,var(--green),var(--green2));box-shadow:0 4px 12px rgba(20,40,27,.14);cursor:pointer;user-select:none}
+.month.open{outline:2px solid var(--amberhi)}
+.leaf{width:54px;height:54px;border-radius:14px;background:#fff;overflow:hidden;text-align:center;flex:none}
+.leaf b{display:block;background:var(--amber);color:#fff;font-size:12px;line-height:17px}
+.leaf span{display:block;color:var(--ink);font-weight:700;font-size:16px;line-height:34px}
+.month .mt{flex:1;min-width:0}
+.month .mt div{font-size:21px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month .mt small{color:#D7EBDD;font-size:14px}
+.month .ms{text-align:right;color:#FFD2BF;font-weight:700}
+.chev{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.16);margin-top:2px;transition:transform .25s}
+.month.open .chev{transform:rotate(180deg)}
+.row{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:12px 14px;margin:8px 0}
+.ic{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px}
+.rt{flex:1;min-width:0}
+.rt b{display:block;font-size:16.5px;font-weight:650}
+.rt .n{color:var(--muted);font-size:15px}
+.rt .s{color:var(--muted);font-size:13.5px}
+.ra{text-align:right;font-weight:700;white-space:nowrap}
+.pill{display:inline-block;font-size:12.5px;padding:2px 8px;border-radius:999px;margin-top:4px;font-weight:600}
+.c-exp .ic{background:#F3E9E5;color:var(--soil)} .c-credit .ic{background:var(--expsoft);color:var(--warn)}
+.c-info .ic{background:var(--infosoft);color:var(--info)} .c-info .ra{color:var(--info)}
+.c-adv .ic{background:var(--amberbg);color:var(--amber)} .c-settle .ic{background:var(--soilsoft);color:var(--soil)} .c-settle .ra{color:var(--soil)}
+.c-harvest .ic{background:#E6EAEF;color:var(--factory)} .c-harvest .ra{color:var(--gdark)}
+.c-diary .ic{background:var(--soilsoft);color:var(--soil)}
+.acc{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--border)}
+.acc:first-of-type{border-top:0}
+.acc .rt b{font-size:17px}
+.amt-due{color:var(--warn)} .amt-adv{color:var(--amber)} .amt-loan{color:var(--info)} .amt-over{color:var(--income)}
+.track{height:8px;border-radius:8px;background:var(--neutral);overflow:hidden;margin-top:6px}
+.track i{display:block;height:100%;background:var(--income);border-radius:8px}
+.gats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gat{border-radius:16px;padding:12px;color:#fff;background:linear-gradient(150deg,#4E8A45,var(--fertile))}
+.gat.poor{background:linear-gradient(150deg,#8E7E45,var(--poor))}
+.gat b{font-size:17px;display:block}
+.gat .crop{display:inline-block;background:#fff;color:var(--ink);border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px;margin:6px 0}
+.gat small{display:block;font-size:13px;color:#F1F7EE}
+.gat .track{background:rgba(255,255,255,.3)} .gat .track i{background:#fff}
+.rem{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--border)} .rem:first-of-type{border-top:0}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--border);display:flex;justify-content:space-around;
+ padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:5}
+nav button{flex:1;border:0;background:none;font:inherit;font-size:14px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+nav button span.p{width:58px;height:32px;border-radius:16px;display:grid;place-items:center}
+nav button.on{color:var(--gdark);font-weight:700} nav button.on span.p{background:var(--green);color:#fff}
+nav svg{width:24px;height:24px}
+.status svg{width:20px;height:20px;flex:none}
+.status span{flex:1}
+.status{display:flex;align-items:center;gap:8px;background:var(--infosoft);color:var(--info);border-radius:14px;padding:8px 12px;font-size:14.5px;margin-top:8px}
+.status button{margin-left:auto;border:0;background:var(--info);color:#fff;border-radius:10px;padding:6px 12px;font:inherit;font-size:14px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.foldall{display:flex;justify-content:flex-end} .foldall button{border:0;background:none;color:var(--soil);font:inherit;font-weight:600;padding:8px}
+.spin{animation:sp 0.9s linear infinite} @keyframes sp{to{transform:rotate(360deg)}}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main id="app"><div class="empty">उघडत आहे…</div></main>
+<nav id="nav">
+ <button data-t="home" class="on"><span class="p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span>मुख्य</button>
+ <button data-t="nondi"><span class="p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2zM18 17H6v-2h12zm0-4H6v-2h12zm0-4H6V7h12z"/></svg></span>नोंदी</button>
+ <button data-t="khati"><span class="p"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 18v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1h-9a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2zm-9-2h10V8H12zm4-2.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/></svg></span>खाती</button>
+</nav>
+<script>
+"use strict";
+const LS = 'shethishob-dad';
+const ICON = {
+  exp:'<path d="M7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4M1 2v2h2l3.6 7.6-1.4 2.4A2 2 0 0 0 7 17h12v-2H7.4l1.1-2h7.5a2 2 0 0 0 1.7-1l3.6-6.5A1 1 0 0 0 20.4 4H5.2l-.9-2zm16 16a2 2 0 1 0 0 4 2 2 0 0 0 0-4"/>',
+  credit:'<path d="M20 5.4 18.6 4 7 15.6V9H5v10h10v-2H8.4z"/>',
+  info:'<path d="M4 10h3v7H4zm6.5 0h3v7h-3zM2 19h20v3H2zm15-9h3v7h-3zm-5-9L2 6v2h20V6z"/>',
+  adv:'<path d="M19 14V6a2 2 0 0 0-2-2H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2m-9-1a3 3 0 1 1 0-6 3 3 0 0 1 0 6m13-6v11a2 2 0 0 1-2 2H4v-2h17V7z"/>',
+  settle:'<path d="M13 7.8A2 2 0 0 0 14.2 6H18l-3 7c0 1.7 1.6 3 3.5 3s3.5-1.3 3.5-3l-3-7h2V4h-6.2A2 2 0 0 0 12 3a2 2 0 0 0-1.8 1H4v2h2l-3 7c0 1.7 1.6 3 3.5 3S10 14.7 10 13L7 6h3.8A2 2 0 0 0 12 7.8V19H2v2h20v-2H13zM20.4 13h-3.8l1.9-4.6zM8.4 13H4.6l1.9-4.6z"/>',
+  harvest:'<path d="M20 8h-3V4H3a2 2 0 0 0-2 2v11h2a3 3 0 0 0 6 0h6a3 3 0 0 0 6 0h2v-5zM6 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3m13.5-9 2 2.5H17V9.5zM18 18.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3"/>',
+  diary:'<path d="M21 5c-1.1-.4-2.3-.5-3.5-.5-2 0-4 .4-5.5 1.5-1.5-1.1-3.5-1.5-5.5-1.5S2.5 4.9 1 6v14.6c0 .3.3.5.5.5h.3c1.3-.7 3-1 4.7-1 2 0 4 .4 5.5 1.5 1.3-.8 3.8-1.5 5.5-1.5 1.7 0 3.4.3 4.8 1h.2c.3 0 .5-.2.5-.5V6c-.6-.4-1.3-.7-2-1m0 13.5c-1.1-.3-2.3-.5-3.5-.5-1.7 0-4.2.7-5.5 1.5V8c1.3-.8 3.8-1.5 5.5-1.5 1.2 0 2.4.2 3.5.5z"/>',
+  bill:'<path d="M19.5 3.5 18 2l-1.5 1.5L15 2l-1.5 1.5L12 2l-1.5 1.5L9 2 7.5 3.5 6 2 4.5 3.5 3 2v20l1.5-1.5L6 22l1.5-1.5L9 22l1.5-1.5L12 22l1.5-1.5L15 22l1.5-1.5L18 22l1.5-1.5L21 22V2zM18 17H6v-2h12zm0-4H6v-2h12zm0-4H6V7h12z"/>',
+  sync:'<path d="M12 4V1L8 5l4 4V6a6 6 0 0 1 5.2 9l1.5 1.4A8 8 0 0 0 12 4m0 14a6 6 0 0 1-5.2-9L5.3 7.6A8 8 0 0 0 12 20v3l4-4-4-4z"/>',
+  person:'<path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8m0 2c-2.7 0-8 1.3-8 4v2h16v-2c0-2.7-5.3-4-8-4"/>',
+  shop:'<path d="M20 4H4v2h16zm1 10v-2l-1-5H4l-1 5v2h1v6h10v-6h4v6h2v-6zm-9 4H6v-4h6z"/>',
+  chev:'<path d="M7.4 8.6 12 13.2l4.6-4.6L18 10l-6 6-6-6z"/>'
+};
+const svg = (k, fill='currentColor') => `<svg viewBox="0 0 24 24" fill="${fill}">${ICON[k]||''}</svg>`;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = v => '₹' + Math.round(v || 0).toLocaleString('en-IN');
+const lakh = v => v >= 100000 ? '₹' + (v / 100000).toFixed(v >= 1e6 ? 1 : 2).replace(/\.?0+$/, '') + ' लाख' : inr(v);
+
+function creds() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  let u = h.get('u'), k = h.get('k');
+  if (u && k) { try { localStorage.setItem(LS + '-c', JSON.stringify({ u, k })); } catch (e) {} return { u, k }; }
+  try { return JSON.parse(localStorage.getItem(LS + '-c') || 'null'); } catch (e) { return null; }
+}
+let S = { tab: 'home', view: null, at: 0, open: null, loading: false, err: '' };
+try { const c = JSON.parse(localStorage.getItem(LS) || 'null'); if (c) { S.view = c.view; S.at = c.at; } } catch (e) {}
+
+function whenText(ms) {
+  if (!ms) return 'अजून नाही';
+  const d = new Date(ms), now = new Date(), y = new Date(now); y.setDate(now.getDate() - 1);
+  const same = (a, b) => a.toDateString() === b.toDateString();
+  const t = d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
+  return (same(d, now) ? 'आज ' : same(d, y) ? 'काल ' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) + ' ') + t;
+}
+
+async function load() {
+  const c = creds();
+  if (!c) { S.err = 'nolink'; render(); return; }
+  S.loading = true; render();
+  try {
+    const r = await fetch(c.u + (c.u.includes('?') ? '&' : '?') + 'op=view&k=' + encodeURIComponent(c.k), { cache: 'no-store' });
+    const o = await r.json();
+    if (!o.ok) throw new Error(o.error === 'empty' ? 'आईच्या फोनवरून अजून माहिती आली नाही' : 'लिंक चुकीची आहे');
+    S.view = o.view; S.at = o.at; S.err = '';
+    try { localStorage.setItem(LS, JSON.stringify({ view: o.view, at: o.at })); } catch (e) {}
+  } catch (e) { S.err = e.message && !/fetch|network|Load failed/i.test(e.message) ? e.message : 'इंटरनेट नाही — शेवटची माहिती दाखवत आहे'; }
+  S.loading = false; render();
+}
+
+function status() {
+  return `<div class="status">${svg('sync')}<span>${S.loading ? 'नवीन माहिती आणत आहे…' : S.err && S.err !== 'nolink' ? esc(S.err) : 'अपडेट: ' + whenText(S.at)}</span>
+  <button onclick="load()" ${S.loading ? 'disabled' : ''}>${S.loading ? '…' : 'ताजे करा'}</button></div>`;
+}
+
+function home(v) {
+  const h = v.hero, max = Math.max(1, ...h.six.map(x => x.v));
+  const g = v.gats.map(x => `<div class="gat ${x.id === 'g3' ? 'poor' : ''}"><b>${esc(x.label.split(' ·')[0])}</b><small>${esc(x.farm)} · ${x.acres} एकर</small>
+     ${x.crop ? `<span class="crop">${esc(x.crop)}</span><small>${esc(x.start)} पासून · ${x.months} महिने</small>
+     <div class="track"><i style="width:${Math.min(100, Math.round(100 * x.months / Math.max(1, x.total)))}%"></i></div>` : '<small>पीक लिहिलेले नाही</small>'}</div>`).join('');
+  const rem = (v.reminders || []).map(r => `<div class="rem"><div class="ic" style="background:var(--amberbg);color:var(--amber)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="m22 5.7-4.6-3.9-1.3 1.5 4.6 3.9zM7.9 3.4 6.6 1.9 2 5.7l1.3 1.5zM12.5 8H11v6l4.7 2.9.8-1.2-4-2.4zM12 4a9 9 0 1 0 0 18 9 9 0 0 0 0-18m0 16a7 7 0 1 1 0-14 7 7 0 0 1 0 14"/></svg></div>
+     <div class="rt"><b>${esc(r.t)}</b><div class="s">${esc(r.when)}${r.farm ? ' · ' + esc(r.farm) : ''}</div></div></div>`).join('');
+  return `<h1>शेत हिशोब</h1><div class="sub">आईच्या फोनवरची माहिती · फक्त पाहण्यासाठी</div>${status()}
+  <div class="card hero"><div class="lbl">${esc(h.month)} चा खर्च</div><div class="big">${inr(h.spend)}</div>
+   <div class="tiles"><div class="tile"><span>आपण देणे</span><b>${lakh(h.due)}</b></div><div class="tile"><span>कारखान्याकडून येणे</span><b>${lakh(h.pend)}</b></div>
+   ${h.adv > 0.5 ? `<div class="tile"><span>उचल बाकी</span><b>${lakh(h.adv)}</b></div>` : ''}${h.loan > 0.5 ? `<div class="tile"><span>कर्ज बाकी</span><b>${lakh(h.loan)}</b></div>` : ''}</div></div>
+  <div class="card"><div class="title">मागच्या ६ महिन्यांचा खर्च</div>
+   <div class="bars">${h.six.map((x, i) => `<div class="bar ${i === 5 ? 'now' : ''}"><em>${x.v >= 1000 ? Math.round(x.v / 1000) + 'k' : ''}</em><i style="height:${Math.max(2, 100 * x.v / max)}%"></i><small>${esc(x.m)}</small></div>`).join('')}</div>
+   <div class="sub" style="margin-top:8px">मागचा महिना (${esc(h.lastMonth)}): ${inr(h.lastSpend)}</div></div>
+  <div class="card"><div class="title">गट व पीक</div><div class="gats">${g}</div></div>
+  ${rem ? `<div class="card"><div class="title">पुढची कामे</div>${rem}</div>` : ''}`;
+}
+
+function row(r) {
+  return `<div class="row c-${esc(r.c)}"><div class="ic">${svg(r.i === 'bill' ? 'bill' : r.c === 'harvest' ? 'harvest' : r.c === 'diary' ? 'diary' : r.c)}</div>
+   <div class="rt"><b>${esc(r.t)}</b>${r.n ? `<div class="n">${esc(r.n)}</div>` : ''}<div class="s">${esc(r.s)}</div></div>
+   <div class="ra">${esc(r.a)}${r.p ? `<div><span class="pill" style="background:var(--expsoft);color:#9A3412">${esc(r.p)}</span></div>` : ''}</div></div>`;
+}
+
+function nondi(v) {
+  const ms = v.months || [];
+  const open = S.open || new Set(ms.length ? [ms[0].key] : []);
+  const all = ms.length && ms.every(m => open.has(m.key));
+  return `<h1>सर्व नोंदी</h1><div class="sub">${(v.counts||{}).entries || 0} पैशांच्या नोंदी · महिन्यावर दाबून उघडा / बंद करा</div>${status()}
+   ${ms.length > 1 ? `<div class="foldall"><button onclick="foldAll(${all ? 0 : 1})">${all ? 'सगळे बंद करा' : 'सगळे उघडा'}</button></div>` : ''}
+   ${ms.map(m => `<div class="month ${open.has(m.key) ? 'open' : ''}" onclick="toggle('${m.key}')">
+      <div class="leaf"><b>${m.year}</b><span>${esc(m.short)}</span></div>
+      <div class="mt"><div>${esc(m.label)}</div><small>${m.n} नोंदी</small></div>
+      <div class="ms">${m.spend > 0.5 ? inr(m.spend) : ''}<div><span class="chev">${svg('chev', '#fff')}</span></div></div></div>
+      ${open.has(m.key) ? m.items.map(row).join('') : ''}`).join('') || '<div class="empty">अजून नोंदी नाहीत</div>'}`;
+}
+function toggle(k) { const ms = S.view.months; const o = new Set(S.open || (ms.length ? [ms[0].key] : [])); o.has(k) ? o.delete(k) : o.add(k); S.open = o; render(); }
+function foldAll(on) { S.open = new Set(on ? S.view.months.map(m => m.key) : []); render(); }
+
+function khati(v) {
+  const acc = (v.accounts || []).map(a => `<div class="acc"><div class="ic" style="background:var(--soilsoft);color:var(--soil)">${svg(a.kid === 'bank' ? 'info' : a.kid === 'factory' ? 'harvest' : a.kid === 'shop' ? 'shop' : 'person')}</div>
+     <div class="rt"><b>${esc(a.name)}</b><div class="s">${esc(a.kind)}</div></div>
+     <div class="ra">${a.lines.map(l => `<div class="amt-${l.c}">${inr(l.a)}<div class="s" style="font-weight:500;color:var(--muted);font-size:13px">${esc(l.l)}</div></div>`).join('')}</div></div>`).join('');
+  const fac = (v.factories || []).map(f => `<div class="acc" style="display:block"><div style="display:flex;gap:12px;align-items:center">
+     <div class="ic" style="background:#E6EAEF;color:var(--factory)">${svg('harvest')}</div><div class="rt"><b>${esc(f.name)}</b>
+     <div class="s">${f.trips} खेपा · ${(+f.tons).toFixed(2).replace(/\.?0+$/, '')} टन</div></div>
+     <div class="ra"><span style="color:var(--gdark)">${lakh(f.expected)}</span>${f.pending > 0.5 ? `<div class="amt-due" style="font-size:14px">येणे ${lakh(f.pending)}</div>` : '<div class="s" style="color:var(--income)">पूर्ण मिळाले ✓</div>'}</div></div>
+     <div class="track"><i style="width:${f.expected > 0 ? Math.min(100, Math.round(100 * f.received / f.expected)) : 0}%"></i></div></div>`).join('');
+  return `<h1>खाती</h1><div class="sub">कोणाचे किती — एका नजरेत</div>${status()}
+   <div class="card"><div class="title">चालू खाती</div>${acc || '<div class="sub">सगळे हिशोब पूर्ण ✓</div>'}</div>
+   ${fac ? `<div class="card"><div class="title">ऊस तोडणी — कारखाने</div>${fac}</div>` : ''}`;
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (S.err === 'nolink' && !S.view) {
+    app.innerHTML = `<h1>शेत हिशोब</h1><div class="card"><b>ही लिंक अपूर्ण आहे.</b><p class="sub">राणाने पाठवलेली पूर्ण लिंक (#u=… असलेली) Safari मध्ये उघडा, मग Share → "Add to Home Screen".</p></div>`;
+    return;
+  }
+  if (!S.view) { app.innerHTML = `<h1>शेत हिशोब</h1>${status()}<div class="empty">माहिती आणत आहे…</div>`; return; }
+  app.innerHTML = S.tab === 'nondi' ? nondi(S.view) : S.tab === 'khati' ? khati(S.view) : home(S.view);
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === S.tab));
+}
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { S.tab = b.dataset.t; render(); scrollTo(0, 0); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (S.lastLoad || 0) > 60000) { S.lastLoad = Date.now(); load(); } });
+render(); S.lastLoad = Date.now(); load();
+</script>
+</body>
+</html>
