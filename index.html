@@ -12,7 +12,6 @@
 <meta name="google" content="notranslate">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-180.png">
-<link rel="manifest" href="manifest.json">
 <title>शेत हिशोब</title>
 <style>
 :root{--bg:#FBF9F4;--surface:#fff;--border:#E5E2D9;--green:#1B532F;--green2:#24663B;--gsoft:#E8F3EC;--gdark:#166534;--soil:#6E473B;--soilsoft:#F5EDE9;
@@ -481,10 +480,22 @@ function khati(v) {
    ${done.length ? `<div class="card"><details class="done"><summary>हिशोब पूर्ण झालेली खाती (${done.length}) ›</summary>${doneHtml}</details></div>` : ''}`;
 }
 
+function useLink() {
+  const t = (document.getElementById('lnk').value || '').trim();
+  const h = new URLSearchParams(t.includes('#') ? t.slice(t.indexOf('#') + 1) : t);
+  const u = h.get('u'), k = h.get('k');
+  if (!u || !k) { document.getElementById('lerr').textContent = 'ही पूर्ण लिंक नाही — #u= आणि &k= असलेली पूर्ण लिंक पेस्ट करा.'; return; }
+  try { localStorage.setItem(LS + '-c', JSON.stringify({ u, k })); } catch (e) {}
+  S.err = ''; load();
+}
 function render() {
   const app = document.getElementById('app');
   if (S.err === 'nolink' && !S.view) {
-    app.innerHTML = `<h1>शेत हिशोब</h1><div class="card"><b>ही लिंक अपूर्ण आहे.</b><p class="sub">राणाने पाठवलेली पूर्ण लिंक (#u=… असलेली) Safari मध्ये उघडा, मग Share → "Add to Home Screen".</p></div>`;
+    app.innerHTML = `<h1>शेत हिशोब</h1><div class="card"><b>एकदाच जोडणी करा</b>
+      <p class="sub">राणाने पाठवलेली पूर्ण लिंक कॉपी करा (WhatsApp मध्ये लिंकवर बोट दाबून ठेवा → Copy), आणि खाली पेस्ट करा.</p>
+      <textarea id="lnk" rows="3" style="width:100%;font:inherit;font-size:15px;border:1px solid var(--border);border-radius:12px;padding:10px" placeholder="https://ranasinh10-max.github.io/shethishob/#u=…"></textarea>
+      <button onclick="useLink()" style="margin-top:10px;width:100%;border:0;border-radius:14px;background:var(--green);color:#fff;font:inherit;font-weight:700;padding:14px">जोडा</button>
+      <p id="lerr" class="sub" style="color:var(--warn)"></p></div>`;
     return;
   }
   if (!S.view) { app.innerHTML = `<h1>शेत हिशोब</h1>${status()}<div class="empty">माहिती आणत आहे…</div>`; return; }
