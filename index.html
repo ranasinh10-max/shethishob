@@ -394,7 +394,7 @@ function gat() {
   const today = iso(new Date()), gs = ['g1', 'g2', 'g3', 'g4'];
   const money = {}; gs.forEach(g => { const c = currentCycle(g); money[g] = c ? cycleMoney(g, c.start, today) : { spent: 0, income: 0 }; });
   const max = Math.max(1, ...gs.map(g => Math.max(money[g].spent, money[g].income)));
-  let out = `<h1>गट व हंगाम</h1><div class="sub">प्रत्येक गटात काय, कधीपासून, किती खर्च</div>${status()}
+  let out = `<h1>गट व हंगाम</h1><div class="sub">प्रत्येक गटात काय, कधीपासून, किती खर्च</div>${status()}${modCard()}
    <div class="card">${farmsCard('', { sub: g => { const c = currentCycle(g); return c ? cropShort(c.crop) : ''; }, subColor: g => CROP_COLORS[(currentCycle(g) || {}).crop] || '#5C6B61' })}</div>
    <div class="card"><div class="title">या हंगामात: खर्च विरुद्ध उत्पन्न</div>
     <div class="pair">${gs.map(g => `<div class="g"><div class="bb"><i style="height:${100 * money[g].spent / max}%;background:#C2410C"></i><i style="height:${100 * money[g].income / max}%;background:#15803D"></i></div><small>${GAT[g]}</small></div>`).join('')}</div>
@@ -488,6 +488,148 @@ function useLink() {
   try { localStorage.setItem(LS + '-c', JSON.stringify({ u, k })); } catch (e) {}
   S.err = ''; load();
 }
+// ---------------- विश्लेषणे (pasted modules) — same maths and number formats as the app's Modules.kt ----------------
+const MPAL = { blue:'#1D5F7E', amber:'#B45309', green:'#1B532F', red:'#C2410C', purple:'#6B21A8', teal:'#0F766E', grey:'#57534E', brown:'#6E473B' };
+const mcol = (s, i) => MPAL[s] || Object.values(MPAL)[(i || 0) % 6];
+function modList() {
+  const a = (S.data && S.data.modules) || [];
+  return a.map(x => { try { return typeof x === 'string' ? JSON.parse(x) : x; } catch (e) { return null; } })
+    .filter(m => m && m.id).sort((p, q) => String(q.date || '') < String(p.date || '') ? -1 : 1);
+}
+function mEval(src, v) {
+  let i = 0; const s = String(src);
+  const ws = () => { while (i < s.length && /\s/.test(s[i])) i++; };
+  const eat = t => { ws(); if (s.startsWith(t, i)) { i += t.length; return true; } return false; };
+  const cmp = () => { const a = add(); for (const op of ['<=', '>=', '==', '!=', '<', '>']) if (eat(op)) { const b = add();
+      return ({ '<=': a <= b, '>=': a >= b, '==': a === b, '!=': a !== b, '<': a < b, '>': a > b })[op] ? 1 : 0; } return a; };
+  const add = () => { let a = mul(); for (;;) { if (eat('+')) a += mul(); else if (eat('-')) a -= mul(); else return a; } };
+  const mul = () => { let a = pw(); for (;;) { if (eat('*')) a *= pw(); else if (eat('/')) { const b = pw(); a = b === 0 ? 0 : a / b; } else return a; } };
+  const pw = () => { const a = un(); return eat('^') ? Math.pow(a, pw()) : a; };
+  const un = () => eat('-') ? -un() : eat('+') ? un() : prim();
+  const prim = () => {
+    ws();
+    if (eat('(')) { const r = cmp(); if (!eat(')')) throw 0; return r; }
+    const st = i;
+    if (i < s.length && /[0-9.]/.test(s[i])) { while (i < s.length && /[0-9.]/.test(s[i])) i++; return parseFloat(s.slice(st, i)); }
+    while (i < s.length && /[\p{L}\p{N}_]/u.test(s[i])) i++;
+    const id = s.slice(st, i); if (!id) throw 0;
+    if (eat('(')) {
+      const args = []; if (!eat(')')) { do { args.push(cmp()); } while (eat(',')); if (!eat(')')) throw 0; }
+      const a = n => args[n] ?? 0;
+      switch (id) {
+        case 'min': return args.length ? Math.min(...args) : 0; case 'max': return args.length ? Math.max(...args) : 0;
+        case 'abs': return Math.abs(a(0)); case 'floor': return Math.floor(a(0)); case 'ceil': return Math.ceil(a(0));
+        case 'round': { const m = Math.pow(10, a(1)); return Math.round(a(0) * m) / m; }
+        case 'if': return a(0) !== 0 ? a(1) : a(2);
+        default: return NaN;
+      }
+    }
+    return id in v ? v[id] : NaN;
+  };
+  try { const r = cmp(); ws(); if (i < s.length) return NaN; return r; } catch (e) { return NaN; }
+}
+const mTrim1 = a => { const r = Math.round(a * 10) / 10; return Number.isInteger(r) ? String(r) : r.toFixed(1); };
+const mTrim2 = a => { const r = Math.round(a * 100) / 100; return Number.isInteger(r) ? String(r) : r.toFixed(2).replace(/0+$/, '').replace(/\.$/, ''); };
+function mFmt(x, f) {
+  if (!isFinite(x)) return '?';
+  const sg = x < 0 ? '−' : '', a = Math.abs(x);
+  switch (f) {
+    case 'rs': return a >= 100000 ? sg + '₹' + mTrim2(a / 100000) + ' लाख' : sg + rs(a);
+    case 'rsl': return sg + '₹' + mTrim2(a / 100000) + ' लाख';
+    case 'rs0': return sg + rs(a);
+    case 't': return sg + num(Math.round(a * 10) / 10) + ' टन';
+    case 'pct': return sg + mTrim1(a) + '%';
+    case 'n0': return sg + rs(a).slice(1);
+    case 'x': return mTrim1(a) + ' पट';
+    case 'yr': return sg + mTrim1(a) + ' वर्षे';
+    case 'crop': return sg + mTrim1(a) + ' पिके';
+    default: return sg + num(a);
+  }
+}
+function mEdits(id) { try { return JSON.parse(localStorage.getItem(LS + '-mod:' + id) || '{}'); } catch (e) { return {}; } }
+function mValues(m, ed) {
+  const v = {};
+  (m.inputs || []).forEach(x => { if (x.id) v[x.id] = ed && x.id in ed ? +ed[x.id] : +x.value || 0; });
+  (m.calc || []).forEach(c => { if (c.id) v[c.id] = mEval(c.expr, v); });
+  return v;
+}
+const mFill = (t, v) => esc(String(t || '').replace(/\{\{(.+?)\}\}/g, (_, g) => { const p = g.split('|'); return mFmt(mEval(p[0].trim(), v), (p[1] || 'n').trim()); }));
+function modCard() {
+  const ms = modList(); if (!ms.length) return '';
+  return `<div class="card"><div class="title">विश्लेषणे</div>${ms.map(m => `<div class="acc" style="cursor:pointer" onclick="openMod('${esc(m.id)}')">
+    <div class="ic" style="background:var(--infosoft);color:var(--info)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 13h2v7H3zm4-4h2v11H7zm4 3h2v8h-2zm4-6h2v14h-2zm4 3h2v11h-2z"/></svg></div>
+    <div class="rt"><b>${esc(m.title || 'विश्लेषण')}</b>${m.subtitle ? `<div class="s">${esc(m.subtitle)}</div>` : ''}</div>
+    <div style="color:var(--muted);transform:rotate(-90deg)">${svg('chev')}</div></div>`).join('')}</div>`;
+}
+function openMod(id) { S.mod = id; render(); scrollTo(0, 0); }
+function closeMod() { S.mod = null; render(); scrollTo(0, 0); }
+function setMod(id, k, val) {
+  const m = modList().find(x => x.id === id); if (!m) return;
+  const ed = mEdits(id), inp = (m.inputs || []).find(x => x.id === k), x = parseFloat(String(val).replace(/,/g, ''));
+  if (!inp) return;
+  if (!isFinite(x) || x === +inp.value) delete ed[k]; else ed[k] = x;
+  try { localStorage.setItem(LS + '-mod:' + id, JSON.stringify(ed)); } catch (e) {}
+  S.modInputs = true; const y = scrollY; render(); scrollTo(0, y);
+}
+function resetMod(id) { try { localStorage.removeItem(LS + '-mod:' + id); } catch (e) {} const y = scrollY; render(); scrollTo(0, y); }
+function modPage(id) {
+  const m = modList().find(x => x.id === id);
+  if (!m) { S.mod = null; return gat(); }
+  const ed = mEdits(id), v = mValues(m, ed), v0 = mValues(m, {});
+  const F = t => mFill(t, v), num0 = (e, vv) => { const x = mEval(e, vv); return isFinite(x) ? x : 0; };
+  const show = b => !b.when || (x => isFinite(x) && x !== 0)(mEval(b.when, v));
+  let inputsShown = false;
+  const inputsBox = () => {
+    const n = Object.keys(ed).length, open = S.modInputs;
+    return `<div class="card"><div class="title" style="cursor:pointer" onclick="S.modInputs=!S.modInputs;const y=scrollY;render();scrollTo(0,y)">⚙︎ आकडे बदलून पहा${n ? ` (${n} बदलले)` : ''}<span style="margin-left:auto;color:var(--green);display:inline-block;transform:rotate(${open ? 180 : 0}deg)">${svg('chev')}</span></div>
+     ${open ? `<div class="sub" style="font-size:13.5px">कोणताही आकडा बदला — वरचे हिशोब बदलतात. हे फक्त या फोनवर; आईच्या नोंदींना काहीही होत नाही.</div>
+     ${(m.inputs || []).map(x => `<label style="display:block;margin-top:12px"><span style="font-size:15px">${esc(x.label || x.id)}${x.unit ? ` (${esc(x.unit)})` : ''}</span>
+      <input inputmode="decimal" value="${esc(x.id in ed ? ed[x.id] : x.value)}" onchange="setMod('${esc(id)}','${esc(x.id)}',this.value)"
+       style="display:block;width:100%;font:inherit;font-size:17px;border:1px solid var(--border);border-radius:12px;padding:10px;margin-top:4px;background:${x.id in ed ? 'var(--amberbg)' : '#fff'}"></label>
+      ${x.note ? `<div class="sub" style="font-size:13px;margin-top:2px">${esc(x.note)}</div>` : ''}`).join('')}
+     ${n ? `<button onclick="resetMod('${esc(id)}')" style="margin-top:14px;width:100%;border:1px solid var(--green);border-radius:14px;background:#fff;color:var(--green);font:inherit;font-weight:700;padding:12px">मूळ आकडे परत आणा</button>` : ''}` : ''}</div>`;
+  };
+  const block = b => {
+    switch (b.type) {
+      case 'heading': return `<h2 style="font-size:21px;color:var(--gdark);margin:20px 0 4px">${F(b.text)}</h2>`;
+      case 'text': return `<p style="margin:10px 0">${F(b.text)}</p>`;
+      case 'note': return `<p class="sub" style="margin:8px 0">${F(b.text)}</p>`;
+      case 'verdict': { const c = { warn: '#B45309', bad: '#C2410C', info: '#1D5F7E' }[b.tone] || '#1B532F';
+        return `<div style="border:2px solid ${c};background:${c}1A;border-radius:20px;padding:14px 16px;margin:12px 0">
+          ${b.title ? `<div style="color:${c};font-weight:800;font-size:18px">${b.tone === 'warn' || b.tone === 'bad' ? '⚠︎ ' : '✓ '}${F(b.title)}</div>` : ''}${b.text ? `<div style="margin-top:6px">${F(b.text)}</div>` : ''}</div>`; }
+      case 'options': return (b.items || []).map((o, i) => { const c = mcol(o.color, i);
+        return `<div style="border:2px solid ${c};background:${c}17;border-radius:18px;padding:12px;margin:8px 0"><b style="color:${c}">${F(o.name)}</b>${o.desc ? `<div style="font-size:15.5px;margin-top:4px">${F(o.desc)}</div>` : ''}</div>`; }).join('');
+      case 'tiles': { const it = b.items || [];
+        return `${b.title ? `<div class="title" style="margin-top:14px">${F(b.title)}</div>` : ''}<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0">${it.map((o, j) => { const c = mcol(o.color, j % 2), f = o.fmt || 'rs',
+          now = mFmt(mEval(o.value, v), f), was = mFmt(mEval(o.value, v0), f);
+          return `<div style="background:${c}1A;border-radius:18px;padding:12px"><div style="font-size:14.5px">${F(o.label)}</div><div style="color:${c};font-weight:800;font-size:22px;margin-top:4px">${now}</div>
+            ${now !== was ? `<div class="sub" style="font-size:13px">मूळ: ${was}</div>` : ''}${o.sub ? `<div class="sub" style="font-size:13px">${F(o.sub)}</div>` : ''}</div>`; }).join('')}</div>`; }
+      case 'bars': { const f = b.fmt || 'rs', it = (b.items || []).map(o => [o, num0(o.value, v), num0(o.value, v0)]);
+        const top = Math.max(1e-9, ...it.map(x => Math.max(Math.abs(x[1]), Math.abs(x[2])))), ch = it.some(x => mFmt(x[1], f) !== mFmt(x[2], f));
+        return `<div class="card">${b.title ? `<div class="title">${F(b.title)}</div>` : ''}${it.map(([o, x, x0], i) => { const c = x < 0 ? '#C2410C' : mcol(o.color, i), w = p => Math.max(2, Math.min(100, 100 * Math.abs(p) / top));
+          return `<div style="font-size:15px;margin-top:8px">${F(o.label)}</div><div style="display:flex;align-items:center;gap:8px"><div style="flex:1;position:relative;height:24px">
+            ${ch ? `<div style="position:absolute;left:0;top:0;bottom:0;width:${w(x0)}%;border:1.5px solid #5C6B6199;border-radius:8px"></div>` : ''}
+            <div style="position:absolute;left:0;top:0;bottom:0;width:${w(x)}%;background:${c};border-radius:8px"></div></div>
+            <b style="color:${c};min-width:92px;text-align:right">${mFmt(x, f)}</b></div>`; }).join('')}
+          ${ch ? '<div class="sub" style="font-size:13px;margin-top:6px">रिकामी चौकट = मूळ आकड्यांचा बार</div>' : ''}${b.note ? `<div class="sub" style="font-size:13.5px;margin-top:8px">${F(b.note)}</div>` : ''}</div>`; }
+      case 'table': { const cols = b.cols || [], rows = b.rows || [], n = Math.max(cols.length, ...rows.map(r => r.length), 1);
+        const cell = (t, j, bold, head) => `<td style="padding:7px 4px;text-align:${j ? 'right' : 'left'};${bold ? 'font-weight:700;' : ''}${head ? `color:${j ? mcol('', j - 1) : 'var(--muted)'};font-weight:700;font-size:13.5px;` : ''}">${F(t)}</td>`;
+        return `<div class="card">${b.title ? `<div class="title">${F(b.title)}</div>` : ''}<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14.5px">
+          ${cols.length ? `<tr>${[...Array(n)].map((_, j) => cell(cols[j] || '', j, false, true)).join('')}</tr>` : ''}
+          ${rows.map((r, i) => `<tr style="border-top:1px solid var(--border)">${[...Array(n)].map((_, j) => cell(r[j] || '', j, b.totalRow && i === rows.length - 1)).join('')}</tr>`).join('')}</table></div></div>`; }
+      case 'list': return `<div class="card">${b.title ? `<div class="title">${F(b.title)}</div>` : ''}${(b.items || []).map(t => `<div style="display:flex;gap:8px;margin:6px 0"><span style="color:var(--green)">•</span><span>${F(t)}</span></div>`).join('')}</div>`;
+      case 'qa': return `<details class="card"><summary style="font-weight:700;font-size:17px;cursor:pointer">${F(b.q)}</summary><div style="margin-top:8px">${F(b.a)}</div></details>`;
+      case 'inputs': inputsShown = true; return inputsBox();
+      default: return '';
+    }
+  };
+  let out = `<div style="display:flex;align-items:center;gap:8px"><button onclick="closeMod()" style="border:0;background:var(--gsoft);color:var(--green);border-radius:12px;font:inherit;font-weight:700;padding:8px 14px">‹ मागे</button></div>
+    <h1 style="font-size:25px">${esc(m.title || 'विश्लेषण')}</h1>${m.subtitle ? `<div class="sub">${esc(m.subtitle)}</div>` : ''}`;
+  (m.blocks || []).forEach(b => { if (b.type === 'inputs' || show(b)) out += block(b); });
+  if (!inputsShown && (m.inputs || []).length) out += inputsBox();
+  return out;
+}
+
 function render() {
   const app = document.getElementById('app');
   if (S.err === 'nolink' && !S.view) {
@@ -499,10 +641,10 @@ function render() {
     return;
   }
   if (!S.view) { app.innerHTML = `<h1>शेत हिशोब</h1>${status()}<div class="empty">माहिती आणत आहे…</div>`; return; }
-  app.innerHTML = S.tab === 'nondi' ? nondi(S.view) : S.tab === 'khati' ? khati(S.view) : S.tab === 'chart' ? chart() : S.tab === 'gat' ? gat() : home(S.view);
+  app.innerHTML = S.tab === 'nondi' ? nondi(S.view) : S.tab === 'khati' ? khati(S.view) : S.tab === 'chart' ? chart() : S.tab === 'gat' ? (S.mod ? modPage(S.mod) : gat()) : home(S.view);
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.t === S.tab));
 }
-document.querySelectorAll('nav button').forEach(b => b.onclick = () => { S.tab = b.dataset.t; render(); scrollTo(0, 0); });
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => { S.mod = null; S.tab = b.dataset.t; render(); scrollTo(0, 0); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - (S.lastLoad || 0) > 60000) { S.lastLoad = Date.now(); load(); } });
 render(); S.lastLoad = Date.now(); load();
 </script>
