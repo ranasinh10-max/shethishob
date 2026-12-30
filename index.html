@@ -172,10 +172,19 @@ const CROPS = {adsali:'ऊस · आडसाली',purva:'ऊस · पूर�
 const CROP_COLORS = {adsali:'#2E7D32',purva:'#388E3C',suru:'#00897B',khodwa:'#9E7A16',nedwa:'#9A6A3D',harbara:'#D84315',gahu:'#B8860B',soybean:'#8BC34A',bhuimug:'#A1887F',rest:'#5C6B61',othercrop:'#78909C'};
 const CROP_MONTHS = c => ({adsali:17,purva:14,suru:12,khodwa:12,nedwa:12,harbara:4,gahu:4,soybean:4,bhuimug:4,rest:6})[c] || 12;
 const cropShort = c => (CROPS[c] || c || '').replace(/^.*· /, '').split(' /')[0];
-const GAT = {g1:'गट १',g2:'गट २',g3:'गट ३',g4:'गट ४'};
-const GAT_LONG = {g1:'गट १ (बेट अ)',g2:'गट २ (बेट ब)',g3:'गट ३ (रोड-साइड)',g4:'गट ४ (फॅक्टरी-साइड)'};
-const ACRES = {g1:6.5,g2:6.5,g3:3,g4:3};
+const GAT = {g1:'गट १',g2:'गट २',g3:'गट ३'};
+const GAT_LONG = {g1:'गट १ (बेट अ)',g2:'गट २ (बेट ब)',g3:'गट ३'};
+const ACRES = {g1:6.5,g2:6.5,g3:6.5};
 const FARM = {adwa:'आडवा बांध',urun:'उरण शेत',common:'दोन्ही शेते / सामाईक'};
+// 2.3: Urun is one gat (गट ३, 6.5 acres). Data from an older app version may still say g4 or no gat.
+function fixGats(d) {
+  if (!d) return d;
+  const f = x => x.farm === 'urun' || x.gat === 'g4' ? Object.assign({}, x, { gat: 'g3' }) : x, has3 = (d.cycles || []).some(c => c.gat === 'g3');
+  return Object.assign({}, d, { entries: (d.entries || []).map(f), harvests: (d.harvests || []).map(f),
+    cycles: (d.cycles || []).filter(c => c.gat !== 'g4' || !has3).map(c => c.gat === 'g4' ? Object.assign({}, c, { gat: 'g3' }) : c) });
+}
+// cane is with the factory but its rate isn't decided yet (slip sits in a bill, no rate, no money)
+const rateOpen = h => (h.crop || 'cane') === 'cane' && !(+h.rate > 0) && !(+h.received > 0) && ((S.data && S.data.bills) || []).some(b => (b.harvestIds || []).includes(h.id));
 const farmOfGat = g => (g === 'g1' || g === 'g2') ? 'adwa' : 'urun';
 const ld = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
 const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -188,7 +197,7 @@ function creds() {
   try { return JSON.parse(localStorage.getItem(LS + '-c') || 'null'); } catch (e) { return null; }
 }
 let S = { tab: 'home', view: null, data: null, at: 0, open: null, loading: false, err: '', pm: 'month', anchor: new Date() };
-try { const c = JSON.parse(localStorage.getItem(LS) || 'null'); if (c) { S.view = c.view; S.data = c.data || null; S.at = c.at; } } catch (e) {}
+try { const c = JSON.parse(localStorage.getItem(LS) || 'null'); if (c) { S.view = c.view; S.data = fixGats(c.data || null); S.at = c.at; } } catch (e) {}
 
 function whenText(ms) {
   if (!ms) return 'अजून नाही';
@@ -207,7 +216,7 @@ async function load() {
     const r = await fetch(c.u + (c.u.includes('?') ? '&' : '?') + 'op=latest&k=' + encodeURIComponent(c.k), { cache: 'no-store' });
     const o = await r.json();
     if (!o.ok) throw new Error(o.error === 'empty' ? 'आईच्या फोनवरून अजून माहिती आली नाही' : 'लिंक चुकीची आहे');
-    S.view = o.view; S.data = o.data || null; S.at = o.at; S.err = '';
+    S.view = o.view; S.data = fixGats(o.data || null); S.at = o.at; S.err = '';
     try { localStorage.setItem(LS, JSON.stringify({ view: o.view, data: o.data, at: o.at })); } catch (e) {}
   } catch (e) { S.err = e.message && !/fetch|network|Load failed/i.test(e.message) ? e.message : 'इंटरनेट नाही — शेवटची माहिती दाखवत आहे'; }
   S.loading = false; render();
@@ -237,7 +246,7 @@ function cycleMoney(g, from, to, closed) {
   const hs = (d.harvests || []).filter(h => h.date > from && h.date <= to);
   const own = hs.filter(h => h.gat === g), sh = hs.filter(h => h.farm === farm && (!h.gat || h.gat === 'all'));
   const income = own.reduce((s, h) => s + harvestValue(h), 0) + sh.reduce((s, h) => s + harvestValue(h), 0) * share;
-  return { spent: direct + shared, direct, income };
+  return { spent: direct + shared, direct, income, open: own.concat(sh).some(rateOpen) };
 }
 const currentCycle = g => ((S.data && S.data.cycles) || []).filter(c => c.gat === g && !c.end).sort((a, b) => a.start < b.start ? 1 : -1)[0];
 
@@ -246,14 +255,13 @@ const xl = y => 0.24 - (y - 0.15) / 0.75 * 0.12, xr = y => 0.86 + (y - 0.15) / 0
 function gatPts(g, W, H) {
   const P = (x, y) => (x * W).toFixed(1) + ',' + (y * H).toFixed(1);
   if (g === 'g2') return [P(.53,.03),P(.96,.03),P(.96,.74),P(.76,.74),P(.76,.89),P(.53,.89)].join(' ');
-  if (g === 'g4') return [P(xl(.2),.2),P(xr(.2),.2),P(xr(.52),.52),P(xl(.52),.52)].join(' ');
-  if (g === 'g3') return [P(xl(.61),.61),P(xr(.61),.61),P(xr(.89),.89),P(xl(.89),.89)].join(' ');
+  if (g === 'g3') return [P(xl(.2),.2),P(xr(.2),.2),P(xr(.89),.89),P(xl(.89),.89)].join(' ');
   return '';
 }
 function farmSvg(farm, opt) {
   opt = opt || {};
   const W = 100, H = 190, id = farm + Math.random().toString(36).slice(2, 6);
-  const gats = farm === 'adwa' ? ['g1', 'g2'] : ['g3', 'g4'];
+  const gats = farm === 'adwa' ? ['g1', 'g2'] : ['g3'];
   let o = `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="inherit">
   <defs><pattern id="r${id}" width="${farm === 'adwa' ? 100 : 5}" height="${farm === 'adwa' ? 6 : 100}" patternUnits="userSpaceOnUse">
    ${farm === 'adwa' ? '<line x1="0" y1="1" x2="100" y2="1" stroke="rgba(20,63,28,.2)" stroke-width="1.2"/>' : '<line x1="1" y1="0" x2="1" y2="100" stroke="rgba(20,63,28,.2)" stroke-width="1.2"/>'}</pattern></defs>
@@ -263,7 +271,6 @@ function farmSvg(farm, opt) {
   if (farm === 'adwa') o += `<rect x="${W * .47}" width="${W * .06}" height="${H * .92}" fill="#D8C7A0"/>`;
   else {
     o += `<path d="M${W * .06} ${H * .92} Q${W * .07} ${H * .7} ${W * (xl(.56) - .02)} ${H * .56}" stroke="#D8C7A0" stroke-width="3.5" fill="none" stroke-linecap="round"/>
-    <polygon points="${xl(.52) * W},${.53 * H} ${xr(.52) * W},${.53 * H} ${xr(.6) * W},${.6 * H} ${xl(.6) * W},${.6 * H}" fill="#D8C7A0"/>
     <g transform="translate(${W * .5 - 9},${H * .015}) scale(.75)" fill="#475569"><path d="M22 22H2V10l7-3v2l5-2v3h3l1-8h3l1 8z"/></g>
     <text x="${W * .5}" y="${H * .015 + 26}" text-anchor="middle" font-size="7" font-weight="700" fill="#475569">कारखाना</text>`;
   }
@@ -274,7 +281,7 @@ function farmSvg(farm, opt) {
     o += `${shape} fill="${base}"/>${shape} fill="url(#r${id})"/>`;
     if (heat > 0) o += `${shape} fill="#C2410C" fill-opacity="${(0.45 * heat).toFixed(2)}"/>`;
     o += `${shape} fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>`;
-    const cx = g === 'g1' ? W * .255 : g === 'g2' ? W * .645 : W * .55, cy = g === 'g1' || g === 'g2' ? H * .42 : g === 'g4' ? H * .36 : H * .75;
+    const cx = g === 'g1' ? W * .255 : g === 'g2' ? W * .645 : W * .55, cy = g === 'g1' || g === 'g2' ? H * .42 : H * .34;
     o += `<rect x="${cx - 14}" y="${cy - 6.5}" width="28" height="13" rx="6.5" fill="#fff"/><text x="${cx}" y="${cy + 3.2}" text-anchor="middle" font-size="7.5" font-weight="700" fill="#14281B">${GAT[g]}</text>`;
     const sub = opt.sub && opt.sub(g);
     if (sub) { const w = Math.min(W * .44, 6 + sub.length * 4.6); o += `<rect x="${cx - w / 2}" y="${cy + 9}" width="${w}" height="11" rx="5.5" fill="${opt.subColor ? opt.subColor(g) : '#14281B'}"/><text x="${cx}" y="${cy + 16.8}" text-anchor="middle" font-size="6.4" font-weight="700" fill="#fff">${esc(sub)}</text>`; }
@@ -361,7 +368,7 @@ function chart() {
   if (!S.data) return `<h1>खर्च चित्रात</h1>${status()}<div class="empty">माहिती आणत आहे…</div>`;
   const r = periodRange(), ex = expenses().filter(e => e.date >= r.f && e.date <= r.t);
   const tot = ex.reduce((s, e) => s + (+e.amount || 0), 0), sl = catSlices(ex), fs = farmSplit(ex);
-  const gatAmt = g => ex.filter(e => e.gat === g).reduce((s, e) => s + (+e.amount || 0), 0), gmax = Math.max(1, ...['g1','g2','g3','g4'].map(gatAmt));
+  const gatAmt = g => ex.filter(e => e.gat === g).reduce((s, e) => s + (+e.amount || 0), 0), gmax = Math.max(1, ...['g1','g2','g3'].map(gatAmt));
   let out = `<h1>खर्च चित्रात</h1><div class="sub">पैसे कुठे गेले — एका नजरेत</div>${status()}
    <div class="seg">${[['month','महिना'],['season','हंगाम (जून–मे)'],['year','वर्ष'],['all','सर्व']].map(([k, l]) => `<button class="${S.pm === k ? 'on' : ''}" onclick="setPm('${k}')">${l}</button>`).join('')}</div>
    ${S.pm !== 'all' ? `<div class="per"><button onclick="shiftPeriod(-1)">‹</button><b>${r.l}</b><button onclick="shiftPeriod(1)">›</button></div>` : ''}
@@ -389,13 +396,27 @@ function ring(f, color) {
   <circle cx="32" cy="32" r="26" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(C * v).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 32 32)"/>
   <text x="32" y="37" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">${Math.round(v * 100)}%</text></svg>`;
 }
+function gatTonsCard() {
+  const hs = ((S.data && S.data.harvests) || []).filter(h => (h.crop || 'cane') === 'cane'); if (!hs.length) return '';
+  const sea = s => { const d = ld(s), y = d.getMonth() >= 5 ? d.getFullYear() : d.getFullYear() - 1; return y + '-' + String((y + 1) % 100).padStart(2, '0'); };
+  const all = [...new Set(hs.map(h => sea(h.date)))].sort().reverse(), cur = S.ts === 'all' || all.includes(S.ts) ? S.ts : all[0];
+  const key = h => ['g1', 'g2', 'g3'].includes(h.gat) ? h.gat : h.farm === 'adwa' ? 'adwa-' : 'none', by = {};
+  hs.filter(h => cur === 'all' || sea(h.date) === cur).forEach(h => { const b = by[key(h)] = by[key(h)] || { t: 0, n: 0, f: new Set() }; b.t += +h.tons || 0; if (+h.tons > 0) b.n++; if (h.factory) b.f.add(h.factory); });
+  const defs = [['g1', 'गट १ (आडवा बांध)', 6.5], ['g2', 'गट २ (आडवा बांध)', 6.5], ['adwa-', 'गट १ + २ (आडवा बांध)', 13], ['g3', 'गट ३ (उरण शेत)', 6.5], ['none', 'शेत लिहिले नाही', 0]].filter(x => by[x[0]] || x[0][0] === 'g');
+  const mx = Math.max(1, ...Object.values(by).map(b => b.t)), tot = Object.values(by).reduce((s, b) => s + b.t, 0);
+  return `<div class="card"><div class="title">गटानुसार ऊस (टन)</div><div class="sub">एकूण ${num(tot)} टन · ${cur === 'all' ? 'सगळे हंगाम' : 'हंगाम ' + cur}</div>
+   ${all.length > 1 ? `<div class="seg" style="margin-top:8px">${all.concat('all').map(x => `<button class="${cur === x ? 'on' : ''}" onclick="S.ts='${x}';render()">${x === 'all' ? 'सगळे' : x}</button>`).join('')}</div>` : ''}
+   ${defs.map(([k, l, ac]) => { const b = by[k]; return !b ? hbar(l, 0, mx, '#1B532F', '—') : hbar(l, b.t, mx, k === 'g3' ? '#8A7A3F' : '#1B532F', num(b.t) + ' टन') +
+     `<div class="sub" style="font-size:13.5px;margin:-4px 0 6px">${b.n} खेपा${ac && cur !== 'all' ? ' · एकरी ' + num(Math.round(b.t / ac * 10) / 10) + ' टन' : ''} · ${esc([...b.f].join(', '))}${k === 'adwa-' ? '<br>या खेपांत गट १ की गट २ ते लिहिलेले नाही' : ''}</div>`; }).join('')}</div>`;
+}
 function gat() {
   if (!S.data) return `<h1>गट व हंगाम</h1>${status()}<div class="empty">माहिती आणत आहे…</div>`;
-  const today = iso(new Date()), gs = ['g1', 'g2', 'g3', 'g4'];
+  const today = iso(new Date()), gs = ['g1', 'g2', 'g3'];
   const money = {}; gs.forEach(g => { const c = currentCycle(g); money[g] = c ? cycleMoney(g, c.start, today) : { spent: 0, income: 0 }; });
   const max = Math.max(1, ...gs.map(g => Math.max(money[g].spent, money[g].income)));
   let out = `<h1>गट व हंगाम</h1><div class="sub">प्रत्येक गटात काय, कधीपासून, किती खर्च</div>${status()}${modCard()}
    <div class="card">${farmsCard('', { sub: g => { const c = currentCycle(g); return c ? cropShort(c.crop) : ''; }, subColor: g => CROP_COLORS[(currentCycle(g) || {}).crop] || '#5C6B61' })}</div>
+   ${gatTonsCard()}
    <div class="card"><div class="title">या हंगामात: खर्च विरुद्ध उत्पन्न</div>
     <div class="pair">${gs.map(g => `<div class="g"><div class="bb"><i style="height:${100 * money[g].spent / max}%;background:#C2410C"></i><i style="height:${100 * money[g].income / max}%;background:#15803D"></i></div><small>${GAT[g]}</small></div>`).join('')}</div>
     <div class="key"><span><i style="background:#C2410C"></i>खर्च</span><span><i style="background:#15803D"></i>उत्पन्न</span></div>
@@ -412,7 +433,7 @@ function gat() {
       ${c ? `<div><span class="crop" style="display:inline-block;background:#fff;color:${CROP_COLORS[c.crop] || '#14281B'};border-radius:999px;padding:2px 10px;font-weight:700;font-size:14px;margin-top:6px">${esc(CROPS[c.crop] || c.crop)}</span></div>` : '<small>पीक लिहिलेले नाही</small>'}</div></div>
       ${c ? `<div style="padding:10px 16px 0" class="sub">${dateText(c.start)} पासून · ${months} महिने · ${months >= total ? 'तोडणीची वेळ झाली' : 'तोडणी: ' + due + ' च्या आसपास'}</div>` : ''}
       <div class="stats"><div class="stat"><span>खर्च</span><b style="color:var(--warn)">${lakhShortRs(m.spent)}</b></div>
-      ${m.income < 0.5 ? `<div class="stat"><span>उत्पन्न</span><b style="color:var(--muted)">तोडणीनंतर</b></div><div class="stat"><span>नफा / तोटा</span><b style="color:var(--muted)">तोडणीनंतर</b></div>`
+      ${m.income < 0.5 || m.open ? `<div class="stat"><span>उत्पन्न</span><b style="color:var(--muted)">${m.open ? 'दर ठरल्यावर' : 'तोडणीनंतर'}</b></div><div class="stat"><span>नफा / तोटा</span><b style="color:var(--muted)">${m.open ? 'दर ठरल्यावर' : 'तोडणीनंतर'}</b></div>`
       : `<div class="stat"><span>उत्पन्न</span><b style="color:var(--income)">${lakhShortRs(m.income)}</b></div>
       <div class="stat"><span>${net >= 0 ? 'नफा' : 'तोटा'}</span><b style="color:${net >= 0 ? 'var(--income)' : 'var(--warn)'}">${lakhShortRs(Math.abs(net))}</b></div>`}</div>
       ${hist.length ? `<div style="padding:0 16px 12px" class="sub">आधी: ${hist.slice(0, 3).map(x => esc(cropShort(x.crop)) + ' (' + dateText(x.start).replace(/^\d+ /, '') + ' – ' + dateText(x.end).replace(/^\d+ /, '') + ')').join(' · ')}</div>` : ''}</div>`;
@@ -466,7 +487,7 @@ function khati(v) {
   const fac = F.map(f => `<div class="acc" style="display:block"><div style="display:flex;gap:12px;align-items:center">
      <div class="ic" style="background:#E6EAEF;color:var(--factory)">${svg('harvest')}</div><div class="rt"><b>${esc(f.name)}</b>
      <div class="s">${f.trips} खेपा · ${num(f.tons)} टन</div></div>
-     <div class="ra"><span style="color:var(--gdark)">${lakhShortRs(f.expected)}</span>${f.pending > 0.5 ? `<div class="amt-due" style="font-size:14px">येणे ${lakhShortRs(f.pending)}</div>` : '<div class="s" style="color:var(--income)">पूर्ण मिळाले ✓</div>'}</div></div>
+     <div class="ra">${f.rateOpen && f.expected < 0.5 ? '<span class="pill" style="background:#FEF3C7;color:#7C4A03">दर ठरायचा</span>' : `<span style="color:var(--gdark)">${lakhShortRs(f.expected)}</span>`}${f.rateOpen && f.expected < 0.5 ? '' : f.pending > 0.5 ? `<div class="amt-due" style="font-size:14px">येणे ${lakhShortRs(f.pending)}</div>` : '<div class="s" style="color:var(--income)">पूर्ण मिळाले ✓</div>'}</div></div>
      <div class="track"><i style="width:${f.expected > 0 ? Math.min(100, Math.round(100 * f.received / f.expected)) : 0}%"></i></div></div>`).join('');
   const h = v.hero;
   return `<h1>खाती</h1><div class="sub">कोणाचे किती — एका नजरेत</div>${status()}
